@@ -59,6 +59,21 @@ final class access {
     }
 
     /**
+     * Whether a person may compare students by a variable.
+     *
+     * A comparison of course groups names the other groups and their sizes, which separate groups keep from each other. The
+     * students of one group can be in other groups too, so this also holds for the results of the own group.
+     *
+     * @param stdClass|\cm_info $cm
+     * @param context_module $context
+     * @param string $variable Key of group_variable, may be empty.
+     * @return bool
+     */
+    public static function compares($cm, context_module $context, string $variable): bool {
+        return $variable !== 'groups' || self::sees_everybody($cm, $context);
+    }
+
+    /**
      * Loads a run for a web service and checks everything about it.
      *
      * @param int $runid
@@ -72,7 +87,8 @@ final class access {
         $context = context_module::instance($cm->id);
         \core_external\external_api::validate_context($context);
         require_capability('quiz/psychometrics:view', $context);
-        if (!self::sees_group($cm, $context, (int) $run->groupid)) {
+        $variable = run_config::from_json((string) $run->configjson)->dif;
+        if (!self::sees_group($cm, $context, (int) $run->groupid) || !self::compares($cm, $context, $variable)) {
             throw new \required_capability_exception($context, 'moodle/site:accessallgroups', 'nopermissions', '');
         }
         return [$run, $quiz, $cm, $context];

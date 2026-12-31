@@ -56,11 +56,12 @@ final class page_actions {
         $this->quiz = $quiz;
         $this->cm = $cm;
         $this->context = $context;
+        $variable = group_variable::clean(optional_param('dif', '', PARAM_RAW_TRIMMED));
         $this->config = run_config::create(
             $groupid,
             optional_param('attempts', 'graded', PARAM_ALPHA),
             optional_param('rapid', false, PARAM_BOOL),
-            group_variable::clean(optional_param('dif', '', PARAM_RAW_TRIMMED))
+            access::compares($cm, $context, $variable) ? $variable : ''
         );
     }
 

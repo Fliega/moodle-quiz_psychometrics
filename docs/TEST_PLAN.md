@@ -192,6 +192,9 @@ About 15 minutes, as Tara unless something else is said.
 - [ ] **TP-63 Deleted quiz (auto).** Its results are gone, the history of the questions is still there.
 - [ ] **TP-64 Uninstall.** No tables, settings or tasks are left. The plugin can be installed again.
 - [ ] **TP-65 Restore.** Restore a backup with attempts into another course. The report calculates the same figures.
+- [ ] **TP-66 Comparison in separate groups (auto).** Set the quiz to separate groups and put some students of the tutor into a second
+  group. The tutor opens *Fairness and drift*: *Course groups* is not in the menu, also with `dif=groups` in the address. An editing
+  teacher still has it.
 
 ## Trial with large exams
 

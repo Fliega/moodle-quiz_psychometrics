@@ -18,6 +18,7 @@ namespace quiz_psychometrics\output;
 
 use quiz_psychometrics\local\ctt_calculator;
 use quiz_psychometrics\local\drift_tracker;
+use quiz_psychometrics\local\access;
 use quiz_psychometrics\local\group_variable;
 use renderer_base;
 
@@ -35,6 +36,9 @@ final class fairness_tab extends tab {
         $page = $this->page;
         $options = [['value' => '', 'label' => get_string('none'), 'selected' => $page->config->dif === '']];
         foreach (group_variable::options() as $value => $label) {
+            if (!access::compares($page->cm, $page->context, $value)) {
+                continue;
+            }
             $options[] = ['value' => $value, 'label' => $label, 'selected' => $value === $page->config->dif];
         }
         $dif = $page->result['dif'] ?? null;

@@ -131,6 +131,38 @@ final class access_test extends \advanced_testcase {
     }
 
     /**
+     * In separate groups, a tutor does not learn the names and sizes of the other groups of the own students.
+     */
+    public function test_comparison_of_groups(): void {
+        global $PAGE;
+        [$exam, $groups, $teacher] = $this->separate_groups();
+        $group = (int) $groups[0]->id;
+        $other = $this->getDataGenerator()->create_group(['courseid' => $exam->course->id, 'name' => 'Extra time']);
+        foreach (array_slice(array_keys(groups_get_members($group, 'u.id', 'u.id')), 0, 12) as $userid) {
+            groups_add_member($other->id, $userid);
+        }
+        $run = runner::ensure($exam->quiz, run_config::create($group, 'graded', false, 'groups'));
+        $this->assertTrue(get_status::execute((int) $run->id)['ready']);
+        $cm = get_fast_modinfo($exam->course)->get_cm($exam->cm->id);
+        $_GET['dif'] = 'groups';
+        $_GET['tab'] = 'fairness';
+
+        $keys = function () use ($exam, $cm, $group, $PAGE): array {
+            $config = (new \quiz_psychometrics\local\page_actions($exam->quiz, $cm, $exam->context, $group))->config;
+            $page = new \quiz_psychometrics\output\page($exam->quiz, $cm, $exam->context, $group, $config);
+            $data = (new \quiz_psychometrics\output\fairness_tab($page))->export_for_template($PAGE->get_renderer('core'));
+            return [$config->dif, in_array('groups', array_column($data['options'], 'value'), true)];
+        };
+        $this->assertSame(['groups', true], $keys());
+
+        $this->setUser($teacher);
+        $cm = get_fast_modinfo($exam->course)->get_cm($exam->cm->id);
+        $this->assertSame(['', false], $keys());
+        $this->expectException(\required_capability_exception::class);
+        get_status::execute((int) $run->id);
+    }
+
+    /**
      * Somebody in no group sees nobody, and not everybody.
      */
     public function test_separate_groups_without_a_group(): void {

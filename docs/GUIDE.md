@@ -63,6 +63,7 @@ only their right answers can be changed.
 
 *Fairness and drift* compares students with the same overall result. If a question is still harder for one group, look for wording,
 examples or content that this group could not know. Each group needs at least 50 students. The largest group is the reference.
+With separate groups, comparing course groups needs the right to see all groups, because it names the other groups and their sizes.
 
 The second part compares each question with earlier quizzes of the same site that used it and had at least 20 students. Names of
 other quizzes are shown only to people who may see the reports there.
