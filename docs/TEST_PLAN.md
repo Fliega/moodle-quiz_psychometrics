@@ -121,7 +121,8 @@ About 15 minutes, as Tara unless something else is said.
   a student who chose B is higher, also in the gradebook. The question bank has a new version of the question.
 - [ ] **TP-21 Leave out and give back (auto).** Leave question 14 out. After cron the quiz has 23 marks, and the question is gone from the
   table. *Give marks back*, cron: 24 marks and the old grades.
-- [ ] **TP-22 Same question twice.** Apply a change to a question whose change still waits. It is refused with a reason.
+- [ ] **TP-22 Same question twice (auto).** Open the simulator in two windows and leave question 14 out in both. The second window shows
+  *Another change to this question is still waiting*. Then leave out question 14 together with question 9: none of them is queued.
 - [ ] **TP-23 Rearranged quiz (auto).** Queue leaving out question 3, move it to another place, run cron. The change ends with an error,
   no marks have changed.
 - [ ] **TP-24 Rights taken away (auto).** Queue a change as Tara, take away her role, run cron. The change ends with an error.
@@ -139,7 +140,7 @@ About 15 minutes, as Tara unless something else is said.
   its name.
 - [ ] **TP-34 Judges (auto).** Tara and Theo rate all questions. Theo does not see the average of a question before rating it. The
   suggested pass mark is the average of both.
-- [ ] **TP-35 Wrong estimates.** 120, -5 and "abc" are not saved. An empty field deletes the estimate.
+- [ ] **TP-35 Wrong estimates.** The browser refuses 120 and -5, and takes no letters. An empty field deletes the estimate.
 
 ### Export
 

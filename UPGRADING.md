@@ -2,6 +2,10 @@
 
 Notes for administrators and developers. Changes for users are in the [changelog](CHANGELOG.md).
 
+## 1.0.1
+
+No changes to the database or the settings. The worker of 1.0.0 can stay.
+
 ## 1.0.0
 
 First release. Nothing to upgrade.

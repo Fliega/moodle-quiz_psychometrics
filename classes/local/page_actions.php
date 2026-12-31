@@ -130,7 +130,8 @@ final class page_actions {
         }
         foreach ($changes as [$row, $action]) {
             // Everything is checked before the first change, so that a refusal does not leave half of them done.
-            $obstacle = adjustment::obstacle($row, $action);
+            $waiting = adjustment::is_waiting((int) $this->quiz->id, (int) $row->entryid);
+            $obstacle = $waiting ? 'applyopen' : adjustment::obstacle($row, $action);
             if ($obstacle) {
                 $name = format::name($row->item, $this->context);
                 redirect($url, s($name) . ': ' . get_string($obstacle, 'quiz_psychometrics'), null, notification::NOTIFY_ERROR);
@@ -204,13 +205,16 @@ final class page_actions {
         $key = ['id' => required_param('actionid', PARAM_INT), 'quizid' => $this->quiz->id];
         $action = $DB->get_record('quiz_psychometrics_actions', $key, '*', MUST_EXIST);
         adjustment::require_rights($this->context, 'restore', (int) $action->questionid);
-        adjustment::request_restore($this->quiz, $action);
-        redirect(
-            $this->url('simulator'),
-            get_string('changesqueued', 'quiz_psychometrics'),
-            null,
-            notification::NOTIFY_SUCCESS
-        );
+        $message = get_string('changesqueued', 'quiz_psychometrics');
+        $type = notification::NOTIFY_SUCCESS;
+        try {
+            adjustment::request_restore($this->quiz, $action);
+        } catch (\moodle_exception $e) {
+            // Somebody else was faster, or the button was pressed twice.
+            $message = $e->getMessage();
+            $type = notification::NOTIFY_ERROR;
+        }
+        redirect($this->url('simulator'), $message, null, $type);
     }
 
     /**
