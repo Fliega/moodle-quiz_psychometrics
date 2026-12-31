@@ -1,4 +1,12 @@
-/* Colours and sizes of the report. Everything is prefixed with psym and stays inside of the report. */
+/**
+ * Colours and sizes of the report. Everything is prefixed with psym and stays inside of the report.
+ *
+ * @package    quiz_psychometrics
+ * @copyright  2026 Fliega {@link http://fliega.com}
+ * @author     Fliega
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
 .psym {
     --psym-ink: #1d2125;
     --psym-quiet: #5a6570;

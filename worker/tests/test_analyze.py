@@ -1,3 +1,4 @@
+# Copyright 2026 Fliega (http://fliega.com). GNU GPL v3 or later.
 """Tests of the statistics worker: python3 -m unittest discover -s worker/tests"""
 
 import gzip

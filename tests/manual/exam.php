@@ -59,7 +59,10 @@ if ($options['measure']) {
     $quiz = $DB->get_record('quiz', ['id' => $cm->instance], '*', MUST_EXIST);
     $measure = function (string $name, callable $work) use ($DB) {
         $memory = memory_get_usage();
-        memory_reset_peak_usage();
+        // Not available in PHP 8.1. The figure is then the highest one since the start.
+        if (function_exists('memory_reset_peak_usage')) {
+            memory_reset_peak_usage();
+        }
         $queries = $DB->perf_get_queries();
         $start = microtime(true);
         $result = $work();

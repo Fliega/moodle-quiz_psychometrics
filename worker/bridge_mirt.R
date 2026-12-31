@@ -1,3 +1,5 @@
+# Copyright 2026 Fliega (http://fliega.com). GNU GPL v3 or later.
+#
 # Calibration with more than one dimension, for questions the built-in worker does not answer.
 #
 #   Rscript bridge_mirt.R scored_matrix.csv 2 parameters.json

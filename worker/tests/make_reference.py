@@ -1,3 +1,4 @@
+# Copyright 2026 Fliega (http://fliega.com). GNU GPL v3 or later.
 """Writes tests/fixtures/reference.json: invented answers and the results of the worker for them.
 
 The unit tests of the plugin compare the PHP calculation with it. Run it after every change to the formulas:

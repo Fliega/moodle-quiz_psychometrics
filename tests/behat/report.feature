@@ -1,3 +1,4 @@
+# Copyright 2026 Fliega (http://fliega.com). GNU GPL v3 or later.
 @mod @mod_quiz @quiz @quiz_psychometrics
 Feature: Find and correct faulty questions of an exam
   In order to give fair grades
