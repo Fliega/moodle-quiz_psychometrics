@@ -28,6 +28,24 @@ use stdClass;
  */
 final class cutscore {
     /**
+     * Number of students by result in tenths of a percent, as exact as a pass mark can be entered.
+     *
+     * Whole percentages are not enough: with a pass mark of 57.3, a result of 57.5 has to pass.
+     *
+     * @param spool $spool
+     * @return int[]
+     */
+    public static function tenths(spool $spool): array {
+        $counts = [];
+        foreach ($spool->rows() as $row) {
+            $tenths = (int) floor(regrade_simulator::percent($row, $spool->items) * 10 + 1e-6);
+            $counts[$tenths] = ($counts[$tenths] ?? 0) + 1;
+        }
+        ksort($counts);
+        return $counts;
+    }
+
+    /**
      * Effect of a pass mark.
      *
      * @param array $result Decoded resultjson of a run.
@@ -38,9 +56,11 @@ final class cutscore {
         $summary = $result['summary'];
         $sem = $summary['sem'];
         $passed = $near = 0;
-        foreach ($summary['histogram'] as $percent => $count) {
-            $passed += $percent >= ceil($cut - 1e-9) ? $count : 0;
-            $near += $sem !== null && abs($percent + 0.5 - $cut) <= $sem ? $count : 0;
+        // Analyses without the finer counts have whole percentages only.
+        $steps = isset($summary['tenths']) ? 10 : 1;
+        foreach ($summary['tenths'] ?? $summary['histogram'] as $step => $count) {
+            $passed += $step >= ceil($cut * $steps - 1e-6) ? $count : 0;
+            $near += $sem !== null && abs(($step + 0.5) / $steps - $cut) <= $sem ? $count : 0;
         }
         $n = max(1, $summary['n']);
         $answer = ['passed' => $passed, 'share' => $passed / $n * 100, 'near' => $near, 'nearshare' => $near / $n * 100,

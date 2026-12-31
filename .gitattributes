@@ -13,6 +13,7 @@
 /SECURITY.md export-ignore
 /SUPPORT.md export-ignore
 /docs/ export-ignore
+/tests/js/ export-ignore
 /tests/manual/ export-ignore
 
 /amd/build/** -diff linguist-generated

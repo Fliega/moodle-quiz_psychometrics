@@ -62,6 +62,12 @@ vendor/bin/phpunit --filter test_wrong_key_from_finding_to_new_grades mod/quiz/r
 php admin/tool/behat/cli/run.php --tags=@quiz_psychometrics
 ```
 
+The JavaScript tests need Node 22.15 or newer and no Moodle. From the folder of the plugin:
+
+```bash
+node --test 'tests/js/*.test.mjs'
+```
+
 The worker, from the folder of the plugin:
 
 ```bash
@@ -107,13 +113,21 @@ About 15 minutes, as Tara unless something else is said.
   question, with the answers of both versions.
 - [ ] **TP-05 Deleted question (auto).** The report opens, and the question has the name of the last analysis or *missing type*.
 - [ ] **TP-06 Essay question.** Attempts that wait for a grade do not break the page. After grading, the question has figures.
-- [ ] **TP-07 Difficult texts.** A question named `<b>Ann</b> & "p<0.05"` looks the same in table, dialogue, simulator, export
-  and PDF, and nothing is bold.
+- [ ] **TP-07 Difficult texts (auto).** A question named `<b>Ann</b> & "p<0.05"` is *Ann & "p<0.05"* in table, dialogue, simulator and
+  PDF, and nothing is bold.
 - [ ] **TP-08 Phone.** At 390 pixels, each question is a block with its figures below each other, and nothing scrolls sideways except
   the row of tabs.
 - [ ] **TP-09 Keyboard.** Tab reaches filters, tabs, sorting and questions. Enter opens the dialogue, Escape closes it, and the focus is
   back on the question.
 - [ ] **TP-10 Dark mode (5.3).** Texts, colours of the findings and charts can be read.
+- [ ] **TP-11 Waiting for results (auto).** Send the calculation to the background, keep the page open and run cron. The results appear
+  without a reload. When older results are shown meanwhile, a button offers the new ones.
+- [ ] **TP-12 Waiting during an outage (auto).** Stop the server for a minute, or end the login, while the page waits. No window and no
+  login page opens by itself.
+- [ ] **TP-13 Comparisons in options (auto).** The option *Reject, because p<0.05 and n>30* is complete in dialogue, simulator and
+  `items.csv`.
+- [ ] **TP-14 Survey (auto).** A quiz whose questions all have 0 marks: the page says that no question has marks.
+- [ ] **TP-15 Mark changed by hand.** Correct the mark of an essay in the quiz. The figures follow at the next visit.
 
 ### Correcting the scoring
 
@@ -129,6 +143,8 @@ About 15 minutes, as Tara unless something else is said.
 - [ ] **TP-25 Random question (auto).** A quiz with a random question: the simulator works, *Apply* explains why the question cannot be
   left out.
 - [ ] **TP-26 Two windows.** Apply different changes in two windows. Both are in the list, and both are done after cron.
+- [ ] **TP-27 Outage (auto).** Stop the server and change a key in the simulator. A plain sentence says that it did not work, the choice
+  stays, and it works again afterwards.
 
 ### Fairness, drift, pass mark
 
@@ -141,6 +157,7 @@ About 15 minutes, as Tara unless something else is said.
 - [ ] **TP-34 Judges (auto).** Tara and Theo rate all questions. Theo does not see the average of a question before rating it. The
   suggested pass mark is the average of both.
 - [ ] **TP-35 Wrong estimates.** The browser refuses 120 and -5, and takes no letters. An empty field deletes the estimate.
+- [ ] **TP-36 Pass mark with a decimal (auto).** A student has 66.67 %. With a pass mark of 66.6 this is a pass, with 66.7 it is not.
 
 ### Export
 
@@ -168,6 +185,7 @@ About 15 minutes, as Tara unless something else is said.
 
 - [ ] **TP-60 Separate groups (auto).** Theo in *Evening class*: he sees 210 students, and no other group through the address. In no group
   he is refused, or sees no results.
+- [ ] **TP-66 Group for messages (auto).** Theo shares a group without participation with students of another class: he does not see them.
 - [ ] **TP-61 Closed quiz (auto).** A quiz that closed 15 minutes ago has results after cron, without anybody opening the report.
 - [ ] **TP-62 Privacy (auto).** The data export of Tara has her estimates and changes. After her deletion, the change is still in the list,
   without a name.

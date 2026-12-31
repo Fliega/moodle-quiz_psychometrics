@@ -103,3 +103,34 @@ Feature: Find and correct faulty questions of an exam
     When I open the psychometrics report of "Short test"
     Then I should see "10"
     And I should not see "Reliability (alpha)"
+
+  @javascript
+  Scenario: The results of a large exam appear by themselves when cron has calculated them
+    Given the following config values are set as admin:
+      | cellthreshold | 100 | quiz_psychometrics |
+    And I log in as "teacher"
+    When I open the psychometrics report of "Final exam"
+    Then I should not see "Reliability (alpha)"
+    When I run all adhoc tasks
+    And I wait until "Reliability (alpha)" "text" exists
+    Then I should see "Check answer key: B" in the "Question 3" "table_row"
+
+  @javascript
+  Scenario: The tutor of a group sees the figures of that group only
+    Given the following "groups" exist:
+      | name    | course | idnumber |
+      | Monday  | ANA    | MON      |
+      | Tuesday | ANA    | TUE      |
+    And the following "group members" exist:
+      | user  | group |
+      | tutor | MON   |
+    And the first 25 students of "Final exam" are in the group "MON"
+    And the activity "Final exam" has separate groups for the psychometrics report
+    And I log in as "tutor"
+    When I open the psychometrics report of "Final exam"
+    Then I should see "25" in the ".psym-cards" "css_element"
+    And I should not see "60" in the ".psym-cards" "css_element"
+    And I should not see "Tuesday"
+    When I log in as "teacher"
+    And I open the psychometrics report of "Final exam"
+    Then I should see "60" in the ".psym-cards" "css_element"

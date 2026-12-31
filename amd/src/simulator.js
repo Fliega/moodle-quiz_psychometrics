@@ -29,6 +29,9 @@ import {getString} from 'core/str';
 /** Milliseconds without another click before the server is asked. */
 const DELAY = 500;
 
+/** Milliseconds until a request without an answer counts as failed. The server may calculate for two minutes. */
+const TIMEOUT = 130000;
+
 /** Decimals of each measure. */
 const DECIMALS = {k: 0, alpha: 2, sem: 1, mean: 1, passed: 0};
 
@@ -111,14 +114,16 @@ export const init = (runid) => {
         try {
             const field = form.querySelector('[data-region="psym-pass"]');
             const pass = field.value === '' ? null : Number(field.value);
-            const result = await call([{methodname: 'quiz_psychometrics_simulate', args: {runid, ...chosen, pass}}])[0];
+            const request = {methodname: 'quiz_psychometrics_simulate', args: {runid, ...chosen, pass}};
+            const result = await call([request], true, true, false, TIMEOUT)[0];
             // Only the answer to the last question counts, a slow older one must not replace it.
             if (number === latest) {
                 await show(form, result);
             }
         } catch (error) {
             if (number === latest) {
-                status.textContent = error.message || await getString('simulatorfailed', 'quiz_psychometrics');
+                // Without a code of Moodle it is an outage, and its message is for programmers.
+                status.textContent = error.errorcode ? error.message : await getString('simulatorfailed', 'quiz_psychometrics');
             }
         } finally {
             if (number === latest) {

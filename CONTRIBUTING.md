@@ -14,7 +14,7 @@ before writing code, so the approach can be agreed first. Security problems are 
 2. Limit the change to one topic.
 3. Follow the [Moodle coding style](https://moodledev.io/general/development/policies/codingstyle). Add language strings to
    `lang/en/quiz_psychometrics.php`, in alphabetical order.
-4. Add or update PHPUnit or Behat tests for the changed behaviour.
+4. Add or update PHPUnit, Behat or JavaScript tests for the changed behaviour.
 5. Update `CHANGELOG.md`, and `UPGRADING.md` for changes to an API or the database.
 6. Open a pull request against `main`. Describe what it changes and how it was tested.
 
@@ -29,6 +29,12 @@ From the Moodle root, after setting up
 ```bash
 vendor/bin/phpunit --testsuite quiz_psychometrics_testsuite
 php admin/tool/behat/cli/run.php --tags=@quiz_psychometrics
+```
+
+The JavaScript tests need Node 22.15 or newer and no Moodle. From the folder of the plugin:
+
+```bash
+node --test 'tests/js/*.test.mjs'
 ```
 
 The statistics worker has its own tests, which need Python with the packages of `worker/requirements.txt`:
