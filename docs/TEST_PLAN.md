@@ -33,7 +33,7 @@ Boxes in the repository stay empty. Copy the file and tick your own copy.
 php mod/quiz/report/psychometrics/tests/manual/exam.php --password=...
 ```
 
-It creates one course on a test site:
+The script is part of the repository, not of the installable package. It creates one course on a test site:
 
 | What | Details |
 | --- | --- |

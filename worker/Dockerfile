@@ -1,3 +1,5 @@
+# Copyright 2026 Fliega (http://fliega.com). GNU GPL v3 or later.
+#
 # Statistics worker of the Moodle quiz report "Psychometrics".
 #
 #   docker build -t psychometrics-worker .

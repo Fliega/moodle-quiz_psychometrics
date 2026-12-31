@@ -1,3 +1,5 @@
+# Copyright 2026 Fliega (http://fliega.com). GNU GPL v3 or later.
+#
 # Reliability, item parameters and curves of a Moodle quiz with the packages psych and mirt.
 #
 # Start it in the folder that holds scored_matrix.csv:
