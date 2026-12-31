@@ -135,6 +135,22 @@ final class adjustment {
     }
 
     /**
+     * Whether an earlier change to the question has not been carried out yet.
+     *
+     * @param int $quizid
+     * @param int $entryid
+     * @return bool
+     */
+    public static function is_waiting(int $quizid, int $entryid): bool {
+        global $DB;
+        return $DB->record_exists_select(
+            'quiz_psychometrics_actions',
+            'quizid = ? AND entryid = ? AND status IN (?, ?)',
+            [$quizid, $entryid, self::QUEUED, self::RUNNING]
+        );
+    }
+
+    /**
      * Stores an action and its task.
      *
      * @param stdClass $quiz
@@ -154,12 +170,7 @@ final class adjustment {
         array $details
     ): int {
         global $DB, $USER;
-        $open = $DB->record_exists_select(
-            'quiz_psychometrics_actions',
-            'quizid = ? AND entryid = ? AND status IN (?, ?)',
-            [$quiz->id, $entryid, self::QUEUED, self::RUNNING]
-        );
-        if ($open) {
+        if (self::is_waiting((int) $quiz->id, $entryid)) {
             throw new moodle_exception('applyopen', 'quiz_psychometrics');
         }
         $id = $DB->insert_record('quiz_psychometrics_actions', (object) [

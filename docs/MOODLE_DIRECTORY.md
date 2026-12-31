@@ -64,7 +64,7 @@ The report shows questions and totals, not single students. Exports contain the 
 
 ### Tests
 
-Version 1.0.0 was checked with 59 unit tests on Moodle 4.5 and 5.3 (PostgreSQL, MariaDB and MySQL), 5 browser scenarios with accessibility checks, and exams with up to 10,000 students. Reliability and discrimination agree with the R package psych. These figures do not replace a trial on your own site.
+Version 1.0.1 was checked with 59 unit tests on Moodle 4.5 and 5.3 (PostgreSQL, MariaDB and MySQL), 5 browser scenarios with accessibility checks, and exams with up to 10,000 students. Reliability and discrimination agree with the R package psych. These figures do not replace a trial on your own site.
 
 ## Tags
 

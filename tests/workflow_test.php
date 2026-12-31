@@ -242,7 +242,10 @@ final class workflow_test extends \advanced_testcase {
         $this->generator->fill_exam($exam, ['students' => 15]);
         $items = array_values(runner::items((int) runner::ensure($exam->quiz, run_config::create())->id));
         $this->assertSame('applytype', adjustment::obstacle($items[0], 'rekey'));
+        $this->assertFalse(adjustment::is_waiting((int) $exam->quiz->id, (int) $items[1]->entryid));
         $id = adjustment::request($exam->quiz, $items[1], 'drop');
+        $this->assertTrue(adjustment::is_waiting((int) $exam->quiz->id, (int) $items[1]->entryid));
+        $this->assertFalse(adjustment::is_waiting((int) $exam->quiz->id, (int) $items[2]->entryid));
         $other = $DB->get_field('quiz_slots', 'id', ['quizid' => $exam->quiz->id, 'slot' => 3]);
         $slot = $DB->get_field('quiz_slots', 'id', ['quizid' => $exam->quiz->id, 'slot' => 2]);
         $DB->set_field('question_references', 'itemid', -1, ['itemid' => $slot, 'questionarea' => 'slot']);

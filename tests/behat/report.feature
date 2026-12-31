@@ -50,6 +50,11 @@ Feature: Find and correct faulty questions of an exam
     And I should see "Question 1 (Question 1) no longer counts."
     When I press "Change grades"
     Then I should see "The change is on its way."
+    When I click on "Leave out question 2" "checkbox"
+    And I click on "Leave out question 1" "checkbox"
+    And I press "Apply..."
+    Then I should see "Another change to this question is still waiting."
+    And I should not see "Question 2 (Question 2) left out of the grade"
     And I run all adhoc tasks
     And I reload the page
     And I should see "Question 1 (Question 1) left out of the grade"

@@ -50,17 +50,17 @@ Everything is calculated in Moodle. An optional worker in Python adds item respo
 | PHP | 8.1 or later, as required by the Moodle release |
 | Databases | PostgreSQL, MariaDB and MySQL (tested) |
 | Worker (optional) | Python 3.10 or later with NumPy and SciPy, or Docker |
-| Release | 1.0.0 (stable) |
+| Release | 1.0.1 (stable) |
 
 ## Quality
 
-Figures of version 1.0.0.
+Figures of version 1.0.1. The large exams and the comparison with R were measured with 1.0.0, whose calculation is the same.
 
 | What | How much |
 | --- | --- |
-| Unit tests | 59 tests with 2,107 checks, on Moodle 4.5 (PostgreSQL 17) and 5.3 (PostgreSQL 17, MariaDB 11.4, MySQL 8.4) |
+| Unit tests | 59 tests with 2,110 checks, on Moodle 4.5 (PostgreSQL 17) and 5.3 (PostgreSQL 17, MariaDB 11.4, MySQL 8.4) |
 | Tests of the worker | 7 tests, on Python 3.10 and 3.13 |
-| Browser tests | 5 scenarios with 86 steps, in Chrome on Moodle 4.5 and in Firefox on 5.3, with accessibility checks (axe) |
+| Browser tests | 5 scenarios with 91 steps, in Chrome on Moodle 4.5 and in Firefox on 5.3, with accessibility checks (axe) |
 | Large exams | 10,000 students with 100 questions and 5,000 with 300: analysed in 28 to 48 seconds, with less than 5 MB of additional memory |
 | Comparison with R | Alpha and discrimination equal to psych; slopes of the response model at most 0.017 apart from mirt (420 students, 24 questions) |
 | Failures | Worker refused, unknown host, no answer, 503, wrong token, unusable answer, wrong path: the report works without it |

@@ -3,6 +3,13 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-31
+
+### Fixed
+
+- A second change to a question whose first change still waits is refused with a message instead of an error page. When several
+  changes are applied together, none is queued if one of them is refused.
+
 ## [1.0.0] - 2026-12-31
 
 ### Added
@@ -17,4 +24,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 - Optional statistics worker in Python for item response models, option curves and large quizzes
 - Analysis of closed quizzes in the background
 
+[1.0.1]: https://github.com/Fliega/moodle-quiz_psychometrics/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Fliega/moodle-quiz_psychometrics/releases/tag/v1.0.0
