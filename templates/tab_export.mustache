@@ -1,0 +1,51 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quiz_psychometrics/tab_export
+
+    Downloads.
+
+    Example context (json):
+    {
+        "action": "https://example.com/",
+        "fields": [
+            {
+                "name": "id",
+                "value": "12"
+            }
+        ],
+        "sesskey": "abc",
+        "parts": [
+            {
+                "name": "R",
+                "text": "Matrix and script."
+            }
+        ]
+    }
+}}
+<p>{{#str}}exportintro, quiz_psychometrics{{/str}}</p>
+<dl class="psym-parts">
+    {{#parts}}<div><dt>{{name}}</dt><dd>{{text}}</dd></div>{{/parts}}
+</dl>
+<div class="alert alert-info">{{#str}}exportprivacy, quiz_psychometrics{{/str}}</div>
+<form method="post" action="{{action}}" class="psym-buttons">
+    {{> quiz_psychometrics/fields }}
+    <input type="hidden" name="do" value="export">
+    <input type="hidden" name="sesskey" value="{{sesskey}}">
+    <button type="submit" class="btn btn-primary">{{#str}}exportall, quiz_psychometrics{{/str}}</button>
+    <button type="submit" class="btn btn-secondary" name="only" value="report">{{#str}}exportreport, quiz_psychometrics{{/str}}</button>
+</form>

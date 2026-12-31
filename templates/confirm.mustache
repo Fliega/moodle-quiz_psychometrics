@@ -1,0 +1,54 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quiz_psychometrics/confirm
+
+    Question before grades are changed.
+
+    Example context (json):
+    {
+        "changes": [
+            {
+                "text": "Question 3 no longer counts."
+            }
+        ],
+        "fields": [
+            {
+                "name": "id",
+                "value": "12"
+            }
+        ],
+        "action": "https://example.com/",
+        "cancel": "https://example.com/",
+        "sesskey": "abc",
+        "rekey": true
+    }
+}}
+<div class="psym-confirm">
+    <h3>{{#str}}confirmtitle, quiz_psychometrics{{/str}}</h3>
+    <ul>{{#changes}}<li>{{text}}</li>{{/changes}}</ul>
+    <p>{{#str}}confirmtext, quiz_psychometrics{{/str}}</p>
+    {{#rekey}}<div class="alert alert-warning">{{#str}}confirmrekeywarning, quiz_psychometrics{{/str}}</div>{{/rekey}}
+    <form method="post" action="{{action}}" class="psym-buttons">
+        {{> quiz_psychometrics/fields }}
+        <input type="hidden" name="do" value="apply">
+        <input type="hidden" name="confirm" value="1">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <button type="submit" class="btn btn-primary">{{#str}}confirmbutton, quiz_psychometrics{{/str}}</button>
+        <a href="{{cancel}}" class="btn btn-secondary">{{#str}}cancel{{/str}}</a>
+    </form>
+</div>

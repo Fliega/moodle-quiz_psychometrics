@@ -1,0 +1,101 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quiz_psychometrics/tab_cutscore
+
+    Effect of a pass mark and ratings of the judges.
+
+    Example context (json):
+    {
+        "action": "https://example.com/",
+        "fields": [
+            {
+                "name": "id",
+                "value": "12"
+            }
+        ],
+        "sesskey": "abc",
+        "cut": "55",
+        "passed": 60,
+        "share": "75.0",
+        "near": 9,
+        "nearshare": "11.3",
+        "sem": "5.2",
+        "theta": "-0.40",
+        "thetasem": "0.31",
+        "judges": 2,
+        "rated": 1,
+        "total": 1,
+        "suggested": "58.0",
+        "canrate": true,
+        "rows": [
+            {
+                "entryid": 7,
+                "slot": 1,
+                "name": "Capital of France",
+                "rating": 70,
+                "mean": "65%",
+                "facility": "64%"
+            }
+        ]
+    }
+}}
+<form method="get" action="{{action}}" class="psym-filters">
+    {{> quiz_psychometrics/fields }}
+    <label for="psym-cut">{{#str}}passmark, quiz_psychometrics{{/str}}</label>
+    <input type="text" inputmode="decimal" name="cut" id="psym-cut" class="form-control psym-short" value="{{cut}}">
+    <button type="submit" class="btn btn-secondary">{{#str}}showeffect, quiz_psychometrics{{/str}}</button>
+</form>
+<dl class="psym-cards">
+    <div class="psym-card"><dt>{{#str}}simpassed, quiz_psychometrics{{/str}}</dt><dd class="psym-value">{{passed}}</dd><dd class="psym-quiet">{{share}}%</dd></div>
+    <div class="psym-card"><dt>{{#str}}nearcut, quiz_psychometrics{{/str}}</dt><dd class="psym-value">{{near}}</dd><dd class="psym-quiet">{{#str}}nearcutnote, quiz_psychometrics, {{sem}}{{/str}}</dd></div>
+    {{#theta}}<div class="psym-card"><dt>{{#str}}cutability, quiz_psychometrics{{/str}}</dt><dd class="psym-value">{{theta}}</dd><dd class="psym-quiet">{{#str}}cutabilitynote, quiz_psychometrics, {{thetasem}}{{/str}}</dd></div>{{/theta}}
+</dl>
+<h3>{{#str}}angoff, quiz_psychometrics{{/str}}</h3>
+<p>{{#str}}angoffintro, quiz_psychometrics{{/str}}</p>
+<p>
+    {{#suggested}}<strong>{{#str}}angoffresult, quiz_psychometrics, {{suggested}}{{/str}}</strong>{{/suggested}}
+    {{^suggested}}{{#str}}angoffopen, quiz_psychometrics, { "rated": {{rated}}, "total": {{total}} }{{/str}}{{/suggested}}
+    {{#str}}angoffjudges, quiz_psychometrics, {{judges}}{{/str}}
+</p>
+{{#canrate}}
+<form method="post" action="{{action}}">
+    {{> quiz_psychometrics/fields }}
+    <input type="hidden" name="do" value="rate">
+    <input type="hidden" name="sesskey" value="{{sesskey}}">
+    <table class="psym-table psym-stack">
+        <caption class="psym-hidden">{{#str}}angoff, quiz_psychometrics{{/str}}</caption>
+        <thead><tr>
+            <th scope="col">{{#str}}question, quiz_psychometrics{{/str}}</th>
+            <th scope="col">{{#str}}yourrating, quiz_psychometrics{{/str}}</th>
+            <th scope="col" class="psym-number">{{#str}}meanrating, quiz_psychometrics{{/str}}</th>
+            <th scope="col" class="psym-number">{{#str}}facility, quiz_psychometrics{{/str}}</th>
+        </tr></thead>
+        <tbody>
+            {{#rows}}
+            <tr>
+                <th scope="row" class="psym-name"><label for="psym-rating-{{entryid}}"><span class="psym-slot">{{slot}}</span> {{name}}</label></th>
+                <td data-label="{{#str}}yourrating, quiz_psychometrics{{/str}}"><input type="number" min="0" max="100" step="1" class="form-control psym-short" name="rating[{{entryid}}]" id="psym-rating-{{entryid}}" value="{{rating}}"></td>
+                <td class="psym-number" data-label="{{#str}}meanrating, quiz_psychometrics{{/str}}">{{mean}}</td>
+                <td class="psym-number" data-label="{{#str}}facility, quiz_psychometrics{{/str}}">{{facility}}</td>
+            </tr>
+            {{/rows}}
+        </tbody>
+    </table>
+    <button type="submit" class="btn btn-primary">{{#str}}saveratings, quiz_psychometrics{{/str}}</button>
+</form>
+{{/canrate}}

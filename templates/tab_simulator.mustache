@@ -1,0 +1,170 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quiz_psychometrics/tab_simulator
+
+    Switches for each question, the effect, and the log of changes.
+
+    Example context (json):
+    {
+        "action": "https://example.com/",
+        "fields": [
+            {
+                "name": "id",
+                "value": "12"
+            }
+        ],
+        "sesskey": "abc",
+        "canapply": true,
+        "pass": 50,
+        "rows": [
+            {
+                "entryid": 7,
+                "slot": 1,
+                "name": "Capital of France",
+                "pbis": "-0.12",
+                "facility": "24%",
+                "level": "red",
+                "levelname": "Act now",
+                "options": [
+                    {
+                        "number": 0,
+                        "letter": "A",
+                        "label": "Paris",
+                        "right": true
+                    }
+                ],
+                "hasoptions": true,
+                "several": true,
+                "nodrop": false
+            }
+        ],
+        "measures": [
+            {
+                "name": "alpha",
+                "label": "Reliability"
+            }
+        ],
+        "log": [
+            {
+                "id": 1,
+                "text": "Question 3 dropped",
+                "user": "Ann Example",
+                "time": "1/01/27",
+                "state": "Done",
+                "failed": false,
+                "error": "",
+                "skipped": 0,
+                "canrestore": true
+            }
+        ]
+    }
+}}
+<p>{{#str}}simulatorintro, quiz_psychometrics{{/str}}</p>
+<form method="post" action="{{action}}" data-region="psym-simulator">
+    {{> quiz_psychometrics/fields }}
+    <input type="hidden" name="do" value="apply">
+    <input type="hidden" name="sesskey" value="{{sesskey}}">
+    <div class="psym-effect">
+        <div class="psym-pass">
+            <label for="psym-pass">{{#str}}passmark, quiz_psychometrics{{/str}}</label>
+            <input type="number" id="psym-pass" class="form-control" min="0" max="100" step="0.1" value="{{pass}}" data-region="psym-pass">
+        </div>
+        <table class="psym-table">
+            <caption class="psym-hidden">{{#str}}effect, quiz_psychometrics{{/str}}</caption>
+            <thead><tr>
+                <th scope="col">{{#str}}effect, quiz_psychometrics{{/str}}</th>
+                <th scope="col" class="psym-number">{{#str}}before, quiz_psychometrics{{/str}}</th>
+                <th scope="col" class="psym-number">{{#str}}after, quiz_psychometrics{{/str}}</th>
+            </tr></thead>
+            <tbody>
+                {{#measures}}
+                <tr data-measure="{{name}}"><th scope="row">{{label}}</th><td class="psym-number" data-side="before">&ndash;</td><td class="psym-number" data-side="after">&ndash;</td></tr>
+                {{/measures}}
+            </tbody>
+        </table>
+        <p class="psym-shift" data-region="psym-shift" role="status">{{#str}}trysomething, quiz_psychometrics{{/str}}</p>
+        <div class="psym-buttons">
+            {{#canapply}}<button type="submit" class="btn btn-primary" data-region="psym-apply" disabled>{{#str}}applychanges, quiz_psychometrics{{/str}}</button>{{/canapply}}
+            <button type="reset" class="btn btn-secondary">{{#str}}resetchanges, quiz_psychometrics{{/str}}</button>
+        </div>
+    </div>
+    <table class="psym-table psym-stack">
+        <caption class="psym-hidden">{{#str}}tabsimulator, quiz_psychometrics{{/str}}</caption>
+        <thead><tr>
+            <th scope="col">{{#str}}question, quiz_psychometrics{{/str}}</th>
+            <th scope="col" class="psym-number">{{#str}}facility, quiz_psychometrics{{/str}}</th>
+            <th scope="col" class="psym-number">{{#str}}pbis, quiz_psychometrics{{/str}}</th>
+            <th scope="col">{{#str}}drop, quiz_psychometrics{{/str}}</th>
+            <th scope="col">{{#str}}rightanswers, quiz_psychometrics{{/str}}</th>
+        </tr></thead>
+        <tbody>
+            {{#rows}}
+            <tr data-entry="{{entryid}}">
+                <th scope="row" class="psym-name">
+                    <span class="psym-icon psym-{{level}}" role="img" aria-label="{{levelname}}"></span>
+                    <span class="psym-slot">{{slot}}</span> {{name}}
+                </th>
+                <td class="psym-number" data-label="{{#str}}facility, quiz_psychometrics{{/str}}">{{facility}}</td>
+                <td class="psym-number" data-label="{{#str}}pbis, quiz_psychometrics{{/str}}">{{pbis}}</td>
+                <td data-label="{{#str}}drop, quiz_psychometrics{{/str}}">
+                    <span class="psym-check">
+                        <input type="checkbox" name="drop[]" value="{{entryid}}" id="psym-drop-{{entryid}}" data-action="psym-drop">
+                        <label for="psym-drop-{{entryid}}">{{#str}}dropquestion, quiz_psychometrics, {{slot}}{{/str}}</label>
+                    </span>
+                    {{#nodrop}}<span class="psym-quiet">{{#str}}tryonly, quiz_psychometrics{{/str}}</span>{{/nodrop}}
+                </td>
+                <td data-label="{{#str}}rightanswers, quiz_psychometrics{{/str}}">
+                    {{#hasoptions}}
+                    <fieldset class="psym-keys">
+                        <legend class="psym-hidden">{{#str}}rightanswersof, quiz_psychometrics, {{slot}}{{/str}}</legend>
+                        {{#options}}
+                        <span class="psym-check" title="{{label}}">
+                            <input type="checkbox" name="key[{{entryid}}_{{number}}]" value="1" id="psym-key-{{entryid}}-{{number}}" data-action="psym-key" data-number="{{number}}"{{#right}} checked{{/right}}>
+                            <label for="psym-key-{{entryid}}-{{number}}">{{letter}}<span class="psym-hidden">: {{label}}</span></label>
+                        </span>
+                        {{/options}}
+                    </fieldset>
+                    {{/hasoptions}}
+                    {{^hasoptions}}
+                    <span class="psym-quiet">{{#several}}{{#str}}severalright, quiz_psychometrics{{/str}}{{/several}}{{^several}}{{#str}}nokey, quiz_psychometrics{{/str}}{{/several}}</span>
+                    {{/hasoptions}}
+                </td>
+            </tr>
+            {{/rows}}
+        </tbody>
+    </table>
+</form>
+<h3>{{#str}}changelog, quiz_psychometrics{{/str}}</h3>
+<ul class="psym-log">
+    {{#log}}
+    <li>
+        <span>{{text}}<br>
+        <span class="psym-quiet">{{time}}, {{user}}, <span{{#failed}} class="psym-failed"{{/failed}}>{{state}}{{#error}}: {{error}}{{/error}}</span>{{#skipped}}, {{#str}}skipped, quiz_psychometrics, {{skipped}}{{/str}}{{/skipped}}</span></span>
+        {{#canrestore}}
+        <form method="post" action="{{action}}">
+            {{> quiz_psychometrics/fields }}
+            <input type="hidden" name="do" value="restore">
+            <input type="hidden" name="actionid" value="{{id}}">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <button type="submit" class="btn btn-outline-secondary btn-sm">{{#str}}undo, quiz_psychometrics{{/str}}</button>
+        </form>
+        {{/canrestore}}
+    </li>
+    {{/log}}
+    {{^log}}<li>{{#str}}nolog, quiz_psychometrics{{/str}}</li>{{/log}}
+</ul>

@@ -1,0 +1,118 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quiz_psychometrics/tab_questions
+
+    Table of the questions.
+
+    Example context (json):
+    {
+        "levels": [
+            {
+                "url": "https://example.com/",
+                "level": "red",
+                "label": "Act now",
+                "count": 2,
+                "active": true
+            }
+        ],
+        "columns": [
+            {
+                "name": "slot",
+                "label": "Question",
+                "help": "",
+                "url": "https://example.com/",
+                "number": false,
+                "sorted": true,
+                "direction": "ascending",
+                "down": false
+            }
+        ],
+        "rows": [
+            {
+                "id": 4,
+                "slot": 1,
+                "name": "Capital of France",
+                "type": "Multiple choice",
+                "random": false,
+                "level": "green",
+                "levelname": "Good",
+                "facility": "64%",
+                "pbis": "0.41",
+                "alphadel": "0.80",
+                "better": false,
+                "irt": false,
+                "flags": [
+                    {
+                        "label": "Healthy",
+                        "help": "Works well.",
+                        "level": "green"
+                    }
+                ]
+            }
+        ],
+        "empty": false,
+        "irt": false,
+        "paging": ""
+    }
+}}
+<nav class="psym-levels" aria-label="{{#str}}filterlevel, quiz_psychometrics{{/str}}">
+    {{#levels}}
+    <a href="{{url}}" class="psym-level{{#level}} psym-{{level}}{{/level}}{{#active}} psym-active{{/active}}"{{#active}} aria-current="true"{{/active}}>
+        {{#level}}<span class="psym-icon" aria-hidden="true"></span>{{/level}}{{label}} <strong>{{count}}</strong>
+    </a>
+    {{/levels}}
+</nav>
+{{#empty}}<p>{{#str}}noquestions, quiz_psychometrics{{/str}}</p>{{/empty}}
+{{^empty}}
+<table class="psym-table psym-stack">
+    <caption class="psym-hidden">{{#str}}tabquestions, quiz_psychometrics{{/str}}</caption>
+    <thead>
+        <tr>
+            {{#columns}}
+            <th scope="col" class="psym-col-{{name}}{{#number}} psym-number{{/number}}"{{#sorted}} aria-sort="{{direction}}"{{/sorted}}>
+                <a href="{{url}}" title="{{help}}">{{label}}{{#sorted}} <span aria-hidden="true">{{#down}}&#9662;{{/down}}{{^down}}&#9652;{{/down}}</span>{{/sorted}}</a>
+            </th>
+            {{/columns}}
+            <th scope="col">{{#str}}findings, quiz_psychometrics{{/str}}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#rows}}
+        <tr>
+            <th scope="row" class="psym-name">
+                <span class="psym-icon psym-{{level}}" role="img" aria-label="{{levelname}}"></span>
+                <button type="button" class="psym-link" data-action="psym-details" data-id="{{id}}">
+                    <span class="psym-slot">{{slot}}</span> {{name}}
+                </button>
+                <span class="psym-quiet">{{type}}{{#random}}, {{#str}}random, quiz_psychometrics{{/str}}{{/random}}</span>
+            </th>
+            <td class="psym-number" data-label="{{#str}}facility, quiz_psychometrics{{/str}}">{{facility}}</td>
+            <td class="psym-number" data-label="{{#str}}pbis, quiz_psychometrics{{/str}}">{{pbis}}</td>
+            <td class="psym-number" data-label="{{#str}}alphadel, quiz_psychometrics{{/str}}"><span>{{alphadel}}{{#better}}
+                <span title="{{#str}}alphabetter, quiz_psychometrics{{/str}}">&#9650;<span class="psym-hidden">{{#str}}alphabetter, quiz_psychometrics{{/str}}</span></span>{{/better}}</span></td>
+            {{#irt}}
+            <td class="psym-number" data-label="{{#str}}irta, quiz_psychometrics{{/str}}">{{irta}}</td>
+            <td class="psym-number" data-label="{{#str}}irtb, quiz_psychometrics{{/str}}">{{irtb}}</td>
+            {{/irt}}
+            <td data-label="{{#str}}findings, quiz_psychometrics{{/str}}">{{> quiz_psychometrics/flags }}</td>
+        </tr>
+        {{/rows}}
+    </tbody>
+</table>
+{{{paging}}}
+{{/empty}}

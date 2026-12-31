@@ -1,0 +1,35 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quiz_psychometrics/chart
+
+    A chart. The numbers are also available as a table, which charts.js fills when it is opened.
+
+    Example context (json):
+    {
+        "title": "Precision by ability",
+        "json": "{\"x\": [0, 1], \"series\": [{\"label\": \"Information\", \"data\": [1, 2]}], \"kind\": \"line\"}"
+    }
+}}
+<figure class="psym-figure" data-region="psym-chart" data-chart="{{json}}">
+    <figcaption class="psym-caption">{{title}}</figcaption>
+    <div class="psym-canvas"><canvas role="img" aria-label="{{title}}"></canvas></div>
+    <details class="psym-data">
+        <summary>{{#str}}showdata, quiz_psychometrics{{/str}}</summary>
+        <div class="psym-scroll" data-region="psym-table" tabindex="0" role="region" aria-label="{{title}}"></div>
+    </details>
+</figure>

@@ -1,0 +1,632 @@
+/* Colours and sizes of the report. Everything is prefixed with psym and stays inside of the report. */
+.psym {
+    --psym-ink: #1d2125;
+    --psym-quiet: #5a6570;
+    --psym-surface: #fff;
+    --psym-raised: #f6f7f9;
+    --psym-line: #d5dae0;
+    --psym-grid: #e6e9ed;
+    --psym-accent: #0f6cbf;
+    --psym-red: #b3261e;
+    --psym-red-soft: #fdecea;
+    --psym-amber: #8a5300;
+    --psym-amber-soft: #fff3dc;
+    --psym-green: #1b6e3c;
+    --psym-green-soft: #e6f4ea;
+    --psym-c1: #257de0;
+    --psym-c2: #f47230;
+    --psym-c3: #00b894;
+    --psym-c4: #f2a600;
+    --psym-c5: #ee7fac;
+    --psym-c6: #008a17;
+    --psym-c7: #6a4ce2;
+    --psym-c8: #ec4647;
+    color: var(--psym-ink);
+}
+
+[data-bs-theme="dark"] .psym {
+    --psym-ink: #e9ecef;
+    --psym-quiet: #aab4bf;
+    --psym-surface: #1d2125;
+    --psym-raised: #2a3036;
+    --psym-line: #48515a;
+    --psym-grid: #363d44;
+    --psym-accent: #7ab8f5;
+    --psym-red: #ff9d94;
+    --psym-red-soft: #47211f;
+    --psym-amber: #ffc861;
+    --psym-amber-soft: #3f3115;
+    --psym-green: #82d8a0;
+    --psym-green-soft: #1c3a27;
+    --psym-c1: #338ced;
+    --psym-c2: #e76624;
+    --psym-c3: #00a888;
+    --psym-c4: #d28e05;
+    --psym-c5: #e24d8b;
+    --psym-c6: #0aac23;
+    --psym-c7: #9887ef;
+    --psym-c8: #eb6263;
+}
+
+.psym-quiet {
+    color: var(--psym-quiet);
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+.psym-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.psym-filters,
+.psym-refresh,
+.psym-buttons {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+}
+
+.psym-filters {
+    margin-bottom: 0.5rem;
+}
+
+.psym-filters label,
+.psym-check label {
+    margin: 0;
+}
+
+.psym-filters select {
+    max-width: 100%;
+    width: auto;
+}
+
+.psym .psym-short {
+    width: 6rem;
+}
+
+.psym-check {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.4rem;
+}
+
+.psym-check input {
+    flex: none;
+    height: 1.1rem;
+    width: 1.1rem;
+}
+
+.psym-wait {
+    align-items: center;
+    background: var(--psym-raised);
+    border-radius: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+}
+
+.psym-spin {
+    animation: psym-turn 1s linear infinite;
+    border: 3px solid var(--psym-line);
+    border-radius: 50%;
+    border-top-color: var(--psym-accent);
+    height: 1.25rem;
+    width: 1.25rem;
+}
+
+.psym-ready .psym-spin {
+    display: none;
+}
+
+@keyframes psym-turn {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .psym-spin {
+        animation: none;
+    }
+}
+
+.psym-cards {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    margin: 0 0 1.25rem;
+}
+
+.psym-card {
+    background: var(--psym-surface);
+    border: 1px solid var(--psym-line);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+}
+
+.psym-card dt {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.psym-card dd {
+    margin: 0;
+}
+
+.psym-card .psym-value {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.psym-tabs {
+    border-bottom: 1px solid var(--psym-line);
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 1.25rem;
+    overflow-x: auto;
+}
+
+.psym-tab {
+    border-bottom: 3px solid transparent;
+    color: var(--psym-ink);
+    padding: 0.6rem 0.9rem;
+    white-space: nowrap;
+}
+
+.psym-tab.psym-active {
+    border-bottom-color: var(--psym-accent);
+    font-weight: 600;
+}
+
+.psym-levels,
+.psym-sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+}
+
+.psym-level,
+.psym-sizes li {
+    align-items: center;
+    border: 1px solid var(--psym-line);
+    border-radius: 1rem;
+    color: var(--psym-ink);
+    display: inline-flex;
+    gap: 0.4rem;
+    padding: 0.3rem 0.9rem;
+}
+
+.psym-level.psym-active,
+.psym-sizes .psym-active {
+    background: var(--psym-raised);
+    border-color: var(--psym-ink);
+}
+
+/* Each colour has its own shape, so that nobody has to tell red from green. */
+.psym-icon {
+    align-items: center;
+    border-radius: 50%;
+    display: inline-flex;
+    flex: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+    height: 1.15rem;
+    justify-content: center;
+    line-height: 1;
+    vertical-align: middle;
+    width: 1.15rem;
+}
+
+.psym-red .psym-icon,
+.psym-icon.psym-red {
+    background: var(--psym-red);
+    border-radius: 0.2rem;
+    color: var(--psym-surface);
+}
+
+.psym-red .psym-icon::before,
+.psym-icon.psym-red::before {
+    content: "!";
+}
+
+.psym-amber .psym-icon,
+.psym-icon.psym-amber {
+    background: var(--psym-amber);
+    color: var(--psym-surface);
+}
+
+.psym-amber .psym-icon::before,
+.psym-icon.psym-amber::before {
+    content: "?";
+}
+
+.psym-green .psym-icon,
+.psym-icon.psym-green {
+    background: var(--psym-green);
+    color: var(--psym-surface);
+}
+
+.psym-green .psym-icon::before,
+.psym-icon.psym-green::before {
+    content: "\2713";
+}
+
+.psym-value .psym-icon {
+    font-size: 0.9rem;
+    height: 1.4rem;
+    margin-inline-end: 0.4rem;
+    width: 1.4rem;
+}
+
+.psym-none .psym-icon {
+    display: none;
+}
+
+.psym-flags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.psym-flag {
+    align-items: center;
+    border-radius: 1rem;
+    display: inline-flex;
+    font-size: 0.875rem;
+    gap: 0.35rem;
+    padding: 0.15rem 0.6rem 0.15rem 0.3rem;
+}
+
+.psym-flag.psym-red {
+    background: var(--psym-red-soft);
+    color: var(--psym-red);
+}
+
+.psym-flag.psym-amber {
+    background: var(--psym-amber-soft);
+    color: var(--psym-amber);
+}
+
+.psym-flag.psym-green {
+    background: var(--psym-green-soft);
+    color: var(--psym-green);
+}
+
+.psym-table {
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+.psym-table th,
+.psym-table td {
+    border-bottom: 1px solid var(--psym-line);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+    padding: 0.5rem 0.6rem;
+    text-align: start;
+    vertical-align: middle;
+}
+
+.psym-table thead th {
+    background: var(--psym-raised);
+    font-size: 0.875rem;
+    font-weight: 600;
+    overflow-wrap: normal;
+}
+
+.psym-table thead a {
+    color: inherit;
+}
+
+.psym-table .psym-number {
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    white-space: nowrap;
+}
+
+.psym-table .psym-name {
+    min-width: 14rem;
+}
+
+.psym-table .psym-changed,
+.psym-table .psym-active {
+    background: var(--psym-raised);
+}
+
+.psym-link {
+    background: none;
+    border: 0;
+    color: var(--psym-accent);
+    padding: 0.2rem;
+    text-align: start;
+}
+
+.psym-link:hover {
+    text-decoration: underline;
+}
+
+.psym-link:focus-visible,
+.psym-tab:focus-visible,
+.psym-level:focus-visible {
+    outline: 2px solid var(--psym-accent);
+    outline-offset: 2px;
+}
+
+.psym-slot {
+    color: var(--psym-quiet);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+.psym-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.psym-grid > * {
+    flex: 1 1 26rem;
+    min-width: 0;
+}
+
+.psym-figure {
+    margin: 0;
+    min-width: 0;
+}
+
+.psym-caption {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.psym-canvas {
+    height: 18rem;
+    position: relative;
+}
+
+.psym-data summary {
+    color: var(--psym-quiet);
+    font-size: 0.875rem;
+}
+
+.psym-scroll {
+    max-height: 26rem;
+    overflow: auto;
+}
+
+.psym-effect {
+    align-items: center;
+    background: var(--psym-raised);
+    border-radius: 0.5rem;
+    display: grid;
+    gap: 0.75rem 1.5rem;
+    grid-template-columns: minmax(8rem, 10rem) minmax(16rem, 1fr);
+    margin-bottom: 1.25rem;
+    padding: 1rem;
+}
+
+.psym-effect .psym-table {
+    margin: 0;
+}
+
+.psym-effect .psym-shift,
+.psym-effect .psym-buttons {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.psym-busy [data-side="after"] {
+    opacity: 0.4;
+}
+
+.psym-keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+}
+
+.psym-log {
+    list-style: none;
+    padding: 0;
+}
+
+.psym-log li {
+    align-items: center;
+    border-bottom: 1px solid var(--psym-line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    justify-content: space-between;
+    overflow-wrap: anywhere;
+    padding: 0.5rem 0;
+}
+
+.psym-failed {
+    color: var(--psym-red);
+    font-weight: 600;
+}
+
+.psym-drift {
+    align-items: center;
+    border-bottom: 1px solid var(--psym-line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    padding: 0.6rem 0;
+}
+
+.psym-parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+}
+
+.psym-parts > * {
+    flex: 1 1 18rem;
+    min-width: 0;
+}
+
+.psym-parts dd {
+    margin: 0;
+}
+
+.psym-advice {
+    list-style: none;
+    padding: 0;
+}
+
+.psym-advice li {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+}
+
+.psym-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+}
+
+.psym-facts dt {
+    color: var(--psym-quiet);
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+.psym-facts dd {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.psym-key {
+    background: var(--psym-green-soft);
+    border-radius: 0.25rem;
+    color: var(--psym-green);
+    font-size: 0.8125rem;
+    padding: 0.05rem 0.4rem;
+    white-space: nowrap;
+}
+
+.psym-table .psym-bars {
+    min-width: 11rem;
+}
+
+.psym-line {
+    align-items: center;
+    display: flex;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    gap: 0.5rem;
+}
+
+.psym-track {
+    display: block;
+    flex: 1;
+    height: 0.6rem;
+}
+
+.psym-fill {
+    border-radius: 0 0.25rem 0.25rem 0;
+    display: block;
+    height: 100%;
+}
+
+.psym-swatch {
+    border-radius: 0.15rem;
+    display: inline-block;
+    height: 0.75rem;
+    width: 0.75rem;
+}
+
+.psym-top {
+    background: var(--psym-c1);
+}
+
+.psym-bottom {
+    background: var(--psym-c2);
+}
+
+/* On a narrow page, each question becomes a block with its figures below each other. */
+@media (max-width: 767px) {
+    .psym-stack,
+    .psym-stack tbody,
+    .psym-stack tr,
+    .psym-stack th,
+    .psym-stack td {
+        display: block;
+    }
+
+    .psym-stack thead {
+        display: none;
+    }
+
+    .psym-stack tr {
+        border: 1px solid var(--psym-line);
+        border-radius: 0.5rem;
+        margin-bottom: 0.75rem;
+        padding: 0.5rem;
+    }
+
+    .psym-table.psym-stack th,
+    .psym-table.psym-stack td {
+        border: 0;
+        padding: 0.25rem 0.4rem;
+    }
+
+    .psym-table.psym-stack td {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+        justify-content: space-between;
+    }
+
+    .psym-stack td::before {
+        color: var(--psym-quiet);
+        content: attr(data-label);
+        font-size: 0.875rem;
+    }
+
+    .psym-effect {
+        grid-template-columns: 1fr;
+    }
+
+    .psym-table .psym-name {
+        min-width: 0;
+    }
+}
+
+/* Moodle 4.5 does not know the names of Bootstrap 5 for these two, and later versions report the older ones. */
+.psym-hidden {
+    border: 0;
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+.psym-select {
+    border: 1px solid #8f959e;
+    border-radius: 0.5rem;
+    max-width: 100%;
+    min-height: 2.25rem;
+    padding: 0.375rem 2rem 0.375rem 0.75rem;
+}

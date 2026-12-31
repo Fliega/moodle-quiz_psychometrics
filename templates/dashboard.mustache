@@ -1,0 +1,137 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quiz_psychometrics/dashboard
+
+    Frame of the report: filters, notices, key figures and tabs.
+
+    Example context (json):
+    {
+        "filters": {
+            "fields": [
+                {
+                    "name": "id",
+                    "value": "12"
+                }
+            ],
+            "attempts": [
+                {
+                    "value": "graded",
+                    "label": "Graded attempt",
+                    "selected": true
+                }
+            ],
+            "rapid": false,
+            "rapidlabel": "Leave out rapid guessing"
+        },
+        "action": "https://example.com/mod/quiz/report.php",
+        "sesskey": "abc",
+        "runid": 3,
+        "waiting": false,
+        "notices": [
+            {
+                "text": "Two attempts still need grading.",
+                "type": "warning"
+            }
+        ],
+        "ready": true,
+        "refreshfields": [
+            {
+                "name": "id",
+                "value": "12"
+            }
+        ],
+        "updated": "1/01/27, 10:00",
+        "tabs": [
+            {
+                "name": "Questions",
+                "url": "https://example.com/",
+                "active": true
+            }
+        ],
+        "tablabel": "Questions",
+        "cards": [
+            {
+                "label": "Quiz health",
+                "help": "From 0 to 100.",
+                "value": "82",
+                "note": "1 red, 2 amber, 20 green",
+                "level": "green"
+            }
+        ],
+        "content": "<p>Content of the tab</p>"
+    }
+}}
+<div class="psym" data-region="psym" data-runid="{{runid}}">
+    <div class="psym-bar">
+        <form method="get" action="{{action}}" class="psym-filters">
+            {{#filters}}
+            {{> quiz_psychometrics/fields }}
+            <label for="psym-attempts">{{#str}}attemptused, quiz_psychometrics{{/str}}</label>
+            <select name="attempts" id="psym-attempts" class="form-select psym-select">
+                {{#attempts}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/attempts}}
+            </select>
+            <span class="psym-check">
+                <input type="checkbox" name="rapid" value="1" id="psym-rapid"{{#rapid}} checked{{/rapid}}>
+                <label for="psym-rapid">{{rapidlabel}}</label>
+            </span>
+            {{/filters}}
+            <button type="submit" class="btn btn-secondary">{{#str}}applyfilters, quiz_psychometrics{{/str}}</button>
+        </form>
+        <form method="post" action="{{action}}" class="psym-refresh">
+            {{#refreshfields}}<input type="hidden" name="{{name}}" value="{{value}}">{{/refreshfields}}
+            <input type="hidden" name="do" value="refresh">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            {{#updated}}<span class="psym-quiet">{{#str}}updated, quiz_psychometrics, {{updated}}{{/str}}</span>{{/updated}}
+            <button type="submit" class="btn btn-outline-secondary"{{#waiting}} disabled{{/waiting}}>{{#str}}refresh, quiz_psychometrics{{/str}}</button>
+        </form>
+    </div>
+    {{#notices}}
+    <div class="alert alert-{{type}} psym-notice" role="status">{{text}}</div>
+    {{/notices}}
+    {{#waiting}}
+    <div class="psym-wait" data-region="psym-wait" data-results="{{#ready}}1{{/ready}}" role="status">
+        <span class="psym-spin" aria-hidden="true"></span>
+        <span data-region="psym-wait-text">{{#ready}}{{#str}}statusupdating, quiz_psychometrics{{/str}}{{/ready}}{{^ready}}{{#str}}calculating, quiz_psychometrics{{/str}}{{/ready}}</span>
+        <a href="" class="btn btn-secondary" data-region="psym-wait-link" hidden>{{#str}}shownew, quiz_psychometrics{{/str}}</a>
+    </div>
+    {{#js}}
+    require(['quiz_psychometrics/status'], function(Status) {
+        Status.init({{runid}});
+    });
+    {{/js}}
+    {{/waiting}}
+    {{#ready}}
+    <dl class="psym-cards">
+        {{#cards}}
+        <div class="psym-card{{#level}} psym-{{level}}{{/level}}" title="{{help}}">
+            <dt>{{label}}</dt>
+            <dd class="psym-value">{{#level}}<span class="psym-icon" aria-hidden="true"></span>{{/level}}{{value}}</dd>
+            <dd class="psym-quiet">{{note}}</dd>
+        </div>
+        {{/cards}}
+    </dl>
+    <nav class="psym-tabs" aria-label="{{#str}}pluginname, quiz_psychometrics{{/str}}">
+        {{#tabs}}
+        <a href="{{url}}" class="psym-tab{{#active}} psym-active{{/active}}"{{#active}} aria-current="page"{{/active}}>{{name}}</a>
+        {{/tabs}}
+    </nav>
+    <section class="psym-content" aria-label="{{tablabel}}">
+        {{{content}}}
+    </section>
+    {{/ready}}
+</div>

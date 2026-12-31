@@ -1,0 +1,136 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quiz_psychometrics/tab_fairness
+
+    Comparison of groups and of earlier quizzes.
+
+    Example context (json):
+    {
+        "action": "https://example.com/",
+        "fields": [
+            {
+                "name": "id",
+                "value": "12"
+            }
+        ],
+        "options": [
+            {
+                "value": "groups",
+                "label": "Course groups",
+                "selected": true
+            }
+        ],
+        "chosen": true,
+        "minimum": 50,
+        "compared": true,
+        "everybody": true,
+        "sizes": [
+            {
+                "name": "Group A",
+                "size": 80,
+                "compared": true
+            }
+        ],
+        "reference": "Group A",
+        "rows": [
+            {
+                "slot": 1,
+                "name": "Capital of France",
+                "group": "Group B",
+                "delta": "-1.70",
+                "harder": "Harder for Group B",
+                "p": "0.002",
+                "logistic": "0.004",
+                "class": "Large",
+                "level": "red"
+            }
+        ],
+        "drift": [
+            {
+                "slot": 2,
+                "name": "Capital of Spain",
+                "before": "52%",
+                "now": "91%",
+                "pbisbefore": "0.40",
+                "pbisnow": "0.10",
+                "flags": [
+                    {
+                        "label": "Possibly leaked",
+                        "help": "Much easier than before.",
+                        "level": "red"
+                    }
+                ]
+            }
+        ]
+    }
+}}
+<h3>{{#str}}difheading, quiz_psychometrics{{/str}}</h3>
+<p>{{#str}}difintro, quiz_psychometrics, {{minimum}}{{/str}}</p>
+<form method="get" action="{{action}}" class="psym-filters">
+    {{> quiz_psychometrics/fields }}
+    <label for="psym-dif">{{#str}}difvariable, quiz_psychometrics{{/str}}</label>
+    <select name="dif" id="psym-dif" class="form-select psym-select">
+        {{#options}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/options}}
+    </select>
+    <button type="submit" class="btn btn-secondary">{{#str}}compare, quiz_psychometrics{{/str}}</button>
+</form>
+{{#chosen}}
+<ul class="psym-sizes">
+    {{#sizes}}<li{{#compared}} class="psym-active"{{/compared}}>{{name}} <strong>{{size}}</strong></li>{{/sizes}}
+</ul>
+{{^compared}}<div class="alert alert-info">{{#str}}diftoofew, quiz_psychometrics, {{minimum}}{{/str}}</div>{{/compared}}
+{{#compared}}
+<p>{{#str}}difreference, quiz_psychometrics, {{reference}}{{/str}}</p>
+<table class="psym-table psym-stack">
+    <caption class="psym-hidden">{{#str}}difheading, quiz_psychometrics{{/str}}</caption>
+    <thead><tr>
+        <th scope="col">{{#str}}question, quiz_psychometrics{{/str}}</th>
+        <th scope="col">{{#str}}direction, quiz_psychometrics{{/str}}</th>
+        <th scope="col" class="psym-number" title="{{#str}}delta_help, quiz_psychometrics{{/str}}">{{#str}}delta, quiz_psychometrics{{/str}}</th>
+        <th scope="col" class="psym-number">{{#str}}pvalue, quiz_psychometrics{{/str}}</th>
+        <th scope="col" class="psym-number" title="{{#str}}logistic_help, quiz_psychometrics{{/str}}">{{#str}}logistic, quiz_psychometrics{{/str}}</th>
+        <th scope="col">{{#str}}difsize, quiz_psychometrics{{/str}}</th>
+    </tr></thead>
+    <tbody>
+        {{#rows}}
+        <tr>
+            <th scope="row" class="psym-name"><span class="psym-slot">{{slot}}</span> {{name}}</th>
+            <td data-label="{{#str}}direction, quiz_psychometrics{{/str}}">{{harder}}</td>
+            <td class="psym-number" data-label="{{#str}}delta, quiz_psychometrics{{/str}}">{{delta}}</td>
+            <td class="psym-number" data-label="{{#str}}pvalue, quiz_psychometrics{{/str}}">{{p}}</td>
+            <td class="psym-number" data-label="{{#str}}logistic, quiz_psychometrics{{/str}}">{{logistic}}</td>
+            <td data-label="{{#str}}difsize, quiz_psychometrics{{/str}}"><span class="psym-flag psym-{{level}}"><span class="psym-icon" aria-hidden="true"></span>{{class}}</span></td>
+        </tr>
+        {{/rows}}
+    </tbody>
+</table>
+{{/compared}}
+{{/chosen}}
+{{#everybody}}
+<h3>{{#str}}driftheading, quiz_psychometrics{{/str}}</h3>
+<p>{{#str}}driftintro, quiz_psychometrics{{/str}}</p>
+{{^drift}}<p>{{#str}}nodrift, quiz_psychometrics{{/str}}</p>{{/drift}}
+{{#drift}}
+<div class="psym-drift">
+    <strong><span class="psym-slot">{{slot}}</span> {{name}}</strong>
+    <span>{{#str}}facility, quiz_psychometrics{{/str}}: {{before}} &rarr; {{now}}</span>
+    <span>{{#str}}pbis, quiz_psychometrics{{/str}}: {{pbisbefore}} &rarr; {{pbisnow}}</span>
+    {{> quiz_psychometrics/flags }}
+</div>
+{{/drift}}
+{{/everybody}}

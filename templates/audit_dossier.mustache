@@ -1,0 +1,115 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quiz_psychometrics/audit_dossier
+
+    Text of the PDF report. Uses plain tables with fixed widths, because TCPDF knows little CSS.
+
+    Example context (json):
+    {
+        "overview": {
+            "title": "Examination report: Anatomy",
+            "facts": [
+                {
+                    "label": "Course",
+                    "value": "Medicine 1"
+                }
+            ],
+            "figures": [
+                {
+                    "label": "Reliability (alpha)",
+                    "value": "0.840"
+                }
+            ],
+            "groups": [
+                {
+                    "name": "Group A",
+                    "size": 80
+                }
+            ],
+            "hasgroups": true
+        },
+        "findings": {
+            "rows": [
+                {
+                    "slot": 3,
+                    "name": "Nerves",
+                    "flags": [
+                        {
+                            "label": "Weak discrimination",
+                            "help": "Hardly separates students."
+                        }
+                    ]
+                }
+            ]
+        },
+        "items": {
+            "rows": [
+                {
+                    "slot": 3,
+                    "name": "Nerves",
+                    "responses": 120,
+                    "facility": "64%",
+                    "pbis": "0.10",
+                    "alphadel": "0.84",
+                    "irta": "0.40",
+                    "irtb": "-0.90",
+                    "level": "Review"
+                }
+            ]
+        },
+        "changes": {
+            "rows": [
+                {
+                    "time": "1/01/27, 10:00",
+                    "user": "Ann Example",
+                    "text": "Question 3 left out",
+                    "state": "done"
+                }
+            ]
+        }
+    }
+}}
+{{#overview}}
+<h1>{{title}}</h1>
+<table>
+    {{#facts}}<tr><td style="width: 35%"><b>{{label}}</b></td><td style="width: 65%">{{value}}</td></tr>{{/facts}}
+</table>
+<h2>{{#str}}dossiercohort, quiz_psychometrics{{/str}}</h2>
+<table class="psym-ruled">
+    {{#figures}}<tr><td style="width: 70%">{{label}}</td><td style="width: 30%; text-align: right">{{value}}</td></tr>{{/figures}}
+    {{#hasgroups}}{{#groups}}<tr><td style="width: 70%">{{#str}}dossiergroup, quiz_psychometrics{{/str}}: {{name}}</td><td style="width: 30%; text-align: right">{{size}}</td></tr>{{/groups}}{{/hasgroups}}
+</table>
+{{/overview}}
+{{#findings}}
+<table class="psym-ruled">
+    {{#rows}}<tr><td style="width: 8%; text-align: right">{{slot}}</td><td style="width: 32%">{{name}}</td><td style="width: 60%">{{#flags}}<b>{{label}}</b>: {{help}}<br>{{/flags}}</td></tr>{{/rows}}
+</table>
+{{/findings}}
+{{#items}}
+<table class="psym-ruled">
+    <thead><tr><th style="width: 7%; text-align: right"><b>#</b></th><th style="width: 31%"><b>{{#str}}question, quiz_psychometrics{{/str}}</b></th><th style="width: 9%; text-align: right"><b>N</b></th><th style="width: 9%; text-align: right"><b>P</b></th><th style="width: 9%; text-align: right"><b>r</b></th><th style="width: 10%; text-align: right"><b>alpha</b></th><th style="width: 8%; text-align: right"><b>a</b></th><th style="width: 8%; text-align: right"><b>b</b></th><th style="width: 9%"></th></tr></thead>
+    <tbody>
+    {{#rows}}<tr><td style="width: 7%; text-align: right">{{slot}}</td><td style="width: 31%">{{name}}</td><td style="width: 9%; text-align: right">{{responses}}</td><td style="width: 9%; text-align: right">{{facility}}</td><td style="width: 9%; text-align: right">{{pbis}}</td><td style="width: 10%; text-align: right">{{alphadel}}</td><td style="width: 8%; text-align: right">{{irta}}</td><td style="width: 8%; text-align: right">{{irtb}}</td><td style="width: 9%">{{level}}</td></tr>{{/rows}}
+    </tbody>
+</table>
+{{/items}}
+{{#changes}}
+<table class="psym-ruled">
+    {{#rows}}<tr><td style="width: 20%">{{time}}</td><td style="width: 22%">{{user}}</td><td style="width: 44%">{{text}}</td><td style="width: 14%">{{state}}</td></tr>{{/rows}}
+</table>
+{{/changes}}

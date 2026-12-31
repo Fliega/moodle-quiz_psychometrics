@@ -1,0 +1,42 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quiz_psychometrics/tab_curves
+
+    Distribution of the results and curves of the item response model.
+
+    Example context (json):
+    {
+        "histogram": {
+            "title": "Results",
+            "json": "{\"x\": [\"0-4\"], \"series\": [{\"label\": \"Students\", \"data\": [3]}], \"kind\": \"bar\"}"
+        },
+        "irt": false,
+        "reason": "No worker is set up."
+    }
+}}
+<div class="psym-grid">
+    {{#histogram}}{{> quiz_psychometrics/chart }}{{/histogram}}
+    {{#information}}<div>{{> quiz_psychometrics/chart }}<p class="psym-quiet">{{peak}}</p></div>{{/information}}
+    {{#expected}}{{> quiz_psychometrics/chart }}{{/expected}}
+</div>
+{{#irt}}
+<p>{{model}}</p>
+{{#notconverged}}<div class="alert alert-warning">{{#str}}notconverged, quiz_psychometrics{{/str}}</div>{{/notconverged}}
+<p class="psym-quiet">{{#str}}abilityexplained, quiz_psychometrics{{/str}}</p>
+{{/irt}}
+{{^irt}}<div class="alert alert-info">{{reason}}</div>{{/irt}}
