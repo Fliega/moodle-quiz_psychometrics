@@ -109,10 +109,28 @@ final class export_hub {
         (new dossier($this->quiz, $this->context, $run, $this->config))->save($files['Audit_Dossier/Exam_Report.pdf']);
 
         $archive = $folder . '/suite.zip';
-        if (!get_file_packer('application/zip')->archive_to_pathname($files, $archive, false)) {
+        self::pack($files, $archive);
+        return $archive;
+    }
+
+    /**
+     * Writes the ZIP file.
+     *
+     * The packer of Moodle always compresses as much as possible. For the answers of a large quiz that takes ten times as long
+     * as everything else together, so the level is set here.
+     *
+     * @param string[] $files Path by name in the ZIP file.
+     * @param string $archive
+     */
+    private static function pack(array $files, string $archive): void {
+        $zip = new \ZipArchive();
+        $done = $zip->open($archive, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) === true;
+        foreach ($files as $name => $path) {
+            $done = $done && $zip->addFile($path, $name) && $zip->setCompressionName($name, \ZipArchive::CM_DEFLATE, 4);
+        }
+        if (!$done || !$zip->close()) {
             throw new \moodle_exception('cannotcreatezip', 'error');
         }
-        return $archive;
     }
 
     /**

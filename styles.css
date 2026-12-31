@@ -612,6 +612,10 @@
 }
 
 /* Moodle 4.5 does not know the names of Bootstrap 5 for these two, and later versions report the older ones. */
+.psym-next {
+    margin-top: 1.5rem;
+}
+
 .psym-hidden {
     border: 0;
     clip-path: inset(50%);

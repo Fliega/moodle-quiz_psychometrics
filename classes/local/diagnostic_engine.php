@@ -163,6 +163,7 @@ final class diagnostic_engine {
         }
         $points = ['green' => 1, 'amber' => 0.5, 'red' => 0];
         $items = array_sum(array_map(fn($level) => $points[$level], $levels)) / count($levels);
-        return (int) round(50 * max(0, min(1, ($alpha - 0.5) / 0.4)) + 50 * $items);
+        // Rounded down, so that 100 always means that no question has a finding.
+        return (int) floor(round(50 * max(0, min(1, ($alpha - 0.5) / 0.4)) + 50 * $items, 6));
     }
 }

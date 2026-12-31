@@ -193,6 +193,9 @@ final class adjustment {
         $quizobj = quiz_settings::create((int) $action->quizid);
         // Between the click and this moment, rights can have been taken away.
         self::require_rights($quizobj->get_context(), $action->action, (int) $action->questionid);
+        if (!access::sees_everybody($quizobj->get_cm(), $quizobj->get_context())) {
+            throw new \required_capability_exception($quizobj->get_context(), 'moodle/site:accessallgroups', 'nopermissions', '');
+        }
         $details = json_decode($action->detailsjson, true);
         self::set_status($action, self::RUNNING, $details);
         try {

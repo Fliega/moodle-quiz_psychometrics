@@ -206,7 +206,8 @@ final class statistics_test extends \advanced_testcase {
     public function test_health(): void {
         $this->assertSame(100, diagnostic_engine::health(0.95, ['green', 'green']));
         $this->assertSame(0, diagnostic_engine::health(0.3, ['red']));
-        $this->assertSame(63, diagnostic_engine::health(0.7, ['green', 'amber']));
+        $this->assertSame(62, diagnostic_engine::health(0.7, ['green', 'amber']));
+        $this->assertSame(99, diagnostic_engine::health(0.95, array_merge(array_fill(0, 298, 'green'), ['red', 'red'])));
         $this->assertNull(diagnostic_engine::health(null, ['green']));
     }
 

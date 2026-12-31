@@ -203,6 +203,31 @@ final class workflow_test extends \advanced_testcase {
     }
 
     /**
+     * Separate groups that were switched on after the click stop a change by somebody who only sees one group.
+     */
+    public function test_groups_are_checked_when_the_task_runs(): void {
+        global $DB;
+        $exam = $this->generator->create_exam(['questions' => 3]);
+        $this->generator->fill_exam($exam, ['students' => 15]);
+        $teacher = $this->getDataGenerator()->create_and_enrol($exam->course, 'editingteacher');
+        $role = $DB->get_field('role', 'id', ['shortname' => 'editingteacher']);
+        assign_capability('moodle/site:accessallgroups', CAP_PROHIBIT, $role, $exam->context->id, true);
+        $this->setUser($teacher);
+        $items = array_values(runner::items((int) runner::ensure($exam->quiz, run_config::create())->id));
+        $id = adjustment::request($exam->quiz, $items[0], 'drop');
+        $DB->set_field('course_modules', 'groupmode', SEPARATEGROUPS, ['id' => $exam->cm->id]);
+        rebuild_course_cache($exam->course->id, true);
+        $this->setAdminUser();
+        try {
+            $this->run_tasks(\quiz_psychometrics\task\apply_adjustment::class);
+        } catch (\required_capability_exception $e) {
+            $this->assertStringContainsString('nopermissions', $e->errorcode);
+        }
+        $this->assertSame(adjustment::FAILED, (int) $DB->get_field('quiz_psychometrics_actions', 'status', ['id' => $id]));
+        $this->assertEquals(1, $DB->get_field('quiz_slots', 'maxmark', ['quizid' => $exam->quiz->id, 'slot' => 1]));
+    }
+
+    /**
      * Questions that must not be changed from here, and a quiz that was rearranged meanwhile.
      */
     public function test_obstacles(): void {

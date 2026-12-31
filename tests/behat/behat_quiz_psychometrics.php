@@ -31,7 +31,7 @@ class behat_quiz_psychometrics extends behat_base {
      * Creates a quiz with multiple choice questions and finished attempts of invented students. The third question has a wrong key,
      * its right answer is B.
      *
-     * @Given /^(?P<students>\d+) students took the exam "(?P<name>[^"]*)" with (?P<questions>\d+) questions in course "(?P<course>[^"]*)"$/
+     * @Given :students students took the exam :name with :questions questions in course :course
      * @param int $students
      * @param string $name
      * @param int $questions

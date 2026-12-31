@@ -96,7 +96,7 @@
 {{^compared}}<div class="alert alert-info">{{#str}}diftoofew, quiz_psychometrics, {{minimum}}{{/str}}</div>{{/compared}}
 {{#compared}}
 <p>{{#str}}difreference, quiz_psychometrics, {{reference}}{{/str}}</p>
-<table class="psym-table psym-stack">
+<table class="table-reboot psym-table psym-stack">
     <caption class="psym-hidden">{{#str}}difheading, quiz_psychometrics{{/str}}</caption>
     <thead><tr>
         <th scope="col">{{#str}}question, quiz_psychometrics{{/str}}</th>
@@ -122,7 +122,7 @@
 {{/compared}}
 {{/chosen}}
 {{#everybody}}
-<h3>{{#str}}driftheading, quiz_psychometrics{{/str}}</h3>
+<h3 class="psym-next">{{#str}}driftheading, quiz_psychometrics{{/str}}</h3>
 <p>{{#str}}driftintro, quiz_psychometrics{{/str}}</p>
 {{^drift}}<p>{{#str}}nodrift, quiz_psychometrics{{/str}}</p>{{/drift}}
 {{#drift}}

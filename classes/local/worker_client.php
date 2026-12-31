@@ -159,6 +159,9 @@ final class worker_client {
      */
     private function execute(string $file): string {
         global $CFG;
+        if (!is_executable($CFG->pathtopython)) {
+            throw new worker_exception('workerunreachable', 'pathtopython');
+        }
         $output = make_request_directory() . '/result.json';
         $errors = make_request_directory() . '/errors.txt';
         // An array instead of a command line, so that no shell reads the paths.

@@ -128,6 +128,9 @@ abstract class writer {
         if (is_float($value)) {
             return self::decimal($value);
         }
+        if (ctype_alnum($value)) {
+            return $value;
+        }
         $value = preg_replace('~[\r\n]+~', ' ', $value);
         if (preg_match('~^[=+\-@\t]~', $value)) {
             $value = "'" . $value;
@@ -142,6 +145,10 @@ abstract class writer {
      * @return string
      */
     protected static function decimal(float $value): string {
+        // Nearly all marks are right or wrong. Large quizzes have millions of them, so they skip the formatting.
+        if ($value === 1.0 || $value === 0.0) {
+            return $value === 1.0 ? '1' : '0';
+        }
         $text = rtrim(rtrim(number_format($value, 5, '.', ''), '0'), '.');
         return $text === '-0' ? '0' : $text;
     }

@@ -345,13 +345,14 @@ final class data_normalizer {
     private function load_final_steps(string $insql, array $params): array {
         global $DB;
         // Autosaved steps have negative numbers and do not count until they are submitted.
+        // The order follows an index. Sorted by the id of the question attempt, PostgreSQL reads the whole table for each portion.
         $steps = $DB->get_recordset_sql(
             "SELECT qas.id, qa.id AS qaid, qa.questionusageid, qa.questionid, qas.sequencenumber, qas.state, qas.fraction,
                     qas.timecreated
                FROM {question_attempts} qa
                JOIN {question_attempt_steps} qas ON qas.questionattemptid = qa.id
               WHERE qa.questionusageid $insql AND qa.maxmark > 0 AND qas.sequencenumber >= 0
-           ORDER BY qa.id, qas.sequencenumber",
+           ORDER BY qa.questionusageid, qa.slot, qas.sequencenumber",
             $params
         );
         $answers = [];
@@ -396,7 +397,7 @@ final class data_normalizer {
                JOIN {question_attempt_step_data} data ON data.attemptstepid = qas.id
               WHERE qa.questionusageid $insql AND q.qtype $typesql AND qas.sequencenumber >= 0 AND qa.maxmark > 0
                     AND (data.name = 'answer' OR data.name = '_order' OR $like)
-           ORDER BY qa.id, qas.sequencenumber, data.id",
+           ORDER BY qa.questionusageid, qa.slot, qas.sequencenumber, data.id",
             $params + $typeparams + ['choice' => 'choice%']
         );
         $current = null;
