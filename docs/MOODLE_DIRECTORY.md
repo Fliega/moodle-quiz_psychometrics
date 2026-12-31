@@ -10,7 +10,7 @@ Quiz report for item analysis in Moodle: finds wrong answer keys, unclear questi
 
 ## Description
 
-`Quiz report` `mod/quiz/report/psychometrics`
+`Quiz report [mod/quiz/report/psychometrics]`
 
 "I think question 5 is wrong." This quiz report tells you if the student is right. Psychometrics checks every question of a Moodle quiz and says in plain words what is odd about it. It needs no other plugin.
 
