@@ -51,6 +51,9 @@ final class runner {
     /** @var int Fewest students for an entry in the history of a question. */
     private const MIN_HISTORY = 20;
 
+    /** @var int Raised when stored results of an earlier release are incomplete, so that they are calculated again. */
+    private const VERSION = 2;
+
     /**
      * Returns the run for these filters and makes sure that current results exist or are on their way.
      *
@@ -165,6 +168,7 @@ final class runner {
             [$quiz->id]
         );
         $state = [
+            self::VERSION,
             (int) $attempts->number,
             (int) $attempts->lastid,
             (int) $attempts->lastchange,
@@ -278,6 +282,7 @@ final class runner {
         $dif = $result['dif'] ?? null;
         unset($dif['items']);
         $summary = array_merge($summary, diagnostic_engine::totals($summary['alpha'], $levels));
+        $summary['tenths'] = cutscore::tenths($spool);
 
         $transaction = $DB->start_delegated_transaction();
         $DB->delete_records('quiz_psychometrics_items', ['runid' => $run->id]);

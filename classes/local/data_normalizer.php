@@ -87,6 +87,9 @@ final class data_normalizer {
                 $this->write_portion($attempts, $spool);
                 $lastid = (int) array_key_last($attempts);
             }
+        } else {
+            // Tells a quiz without marks from one that nobody has taken yet.
+            $this->stats['attempts'] = $this->size()[0];
         }
         $spool->close();
         return $spool;
@@ -202,7 +205,7 @@ final class data_normalizer {
                 "question $insql",
                 $params,
                 'question, id',
-                'id, question, answer, fraction'
+                'id, question, answer, answerformat, fraction'
             );
             // The newest version comes first in $ids and decides about the order and the labels.
             $byquestion = array_fill_keys($ids, []);
@@ -243,7 +246,11 @@ final class data_normalizer {
             $key = sha1($seen[$text] . '|' . $text);
             if (!isset($known[$key])) {
                 $known[$key] = count($item->options);
-                $label = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($text), ENT_QUOTES)) ?? '');
+                if ((int) $answer->answerformat !== (int) FORMAT_PLAIN) {
+                    // Not strip_tags(): it takes the sign in "p<0.05" for the start of a tag and drops the rest.
+                    $text = html_entity_decode(preg_replace('~<!--.*?-->|</?[a-z][^<>]*>~is', '', $text) ?? $text, ENT_QUOTES);
+                }
+                $label = trim(preg_replace('/\s+/u', ' ', $text) ?? '');
                 $item->options[] = [
                     'key' => $key,
                     'label' => core_text::substr($label, 0, self::LABEL_LENGTH),

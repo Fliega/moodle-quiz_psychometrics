@@ -146,7 +146,7 @@ final class simulator_tab extends tab {
     public static function describe(\stdClass $action): string {
         return get_string('log' . $action->action, 'quiz_psychometrics', [
             'slot' => $action->slot,
-            'name' => format_string($action->details['name'] ?? '', true, ['escape' => false]),
+            'name' => format::text($action->details['name'] ?? ''),
             'before' => $action->details['before'] ?? '',
             'after' => $action->details['letters'] ?? '',
         ]);

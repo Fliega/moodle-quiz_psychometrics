@@ -75,17 +75,18 @@ Moodle 5.1 `public/mod/quiz/report/psychometrics`). Cron has to run. Then open a
 
 <br>
 
-| What | How much (version 1.0.1) |
+| What | How much (version 1.0.2; the rows marked * were measured with 1.0.1 or 1.0.0) |
 |---|---|
-| Unit tests | 59 tests with 2,110 checks, on Moodle 4.5 (PostgreSQL 17) and 5.3 (PostgreSQL 17, MariaDB 11.4, MySQL 8.4) |
-| Tests of the worker | 7 tests, on Python 3.10 and 3.13 |
-| Browser tests | 5 scenarios with 91 steps, in Chrome on Moodle 4.5 and in Firefox on 5.3, with accessibility checks |
-| Large exams (measured with 1.0.0) | 10,000 students with 100 questions and 5,000 with 300: 28 to 48 seconds, less than 5 MB of additional memory |
-| Comparison with R (measured with 1.0.0) | alpha and discrimination equal to psych; slopes at most 0.017 apart from mirt (420 students, 24 questions) |
-| Failures | worker refused, unknown host, no answer, 503, wrong token, unusable answer, wrong path: the report works without it |
-| Appearance | 390 to 1920 pixels wide, light and dark mode |
+| Unit tests | 71 tests with 2,156 checks, on Moodle 4.5 and 5.3, each on PostgreSQL 17 and MariaDB 11.4 |
+| Tests of the worker * | 7 tests, on Python 3.10 and 3.13 |
+| Browser tests | 7 scenarios with 118 steps, in Chrome on Moodle 4.5 and 5.3, with accessibility checks |
+| JavaScript tests | 29 tests, also with a server that refuses, hangs or has ended the login |
+| Large exams * | 10,000 students with 100 questions and 5,000 with 300: 28 to 48 seconds, less than 5 MB of additional memory |
+| Comparison with R * | alpha and discrimination equal to psych; slopes at most 0.017 apart from mirt (420 students, 24 questions) |
+| Failures * | worker refused, unknown host, no answer, 503, wrong token, unusable answer, wrong path: the report works without it |
+| Appearance * | 390 to 1920 pixels wide, light and dark mode |
 
-The calculation of 1.0.0 and 1.0.1 is the same. The SPSS syntax was run in PSPP. Also not tested: the tables in the windows of
+The calculation is the same since 1.0.0, apart from pass marks with a decimal. Version 1.0.1 was also tried in Firefox and with MySQL 8.4. The SPSS syntax was run in PSPP. Also not tested: the tables in the windows of
 jamovi and JASP, and screen readers with real users. Try it on your own site first; the [test plan](docs/TEST_PLAN.md) shows how.
 
 </details>

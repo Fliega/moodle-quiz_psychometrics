@@ -71,7 +71,7 @@ final class regrade_simulator {
      * @param item[] $items
      * @return float
      */
-    private static function percent(array $row, array $items): float {
+    public static function percent(array $row, array $items): float {
         $earned = $possible = 0.0;
         foreach ($row['x'] as $j => $x) {
             if ($x !== null) {

@@ -63,4 +63,37 @@ class behat_quiz_psychometrics extends behat_base {
             new moodle_url('/mod/quiz/report.php', ['id' => $cm->id, 'mode' => 'psychometrics']),
         ]);
     }
+
+    /**
+     * Puts students who have taken an exam into a group.
+     *
+     * @Given the first :number students of :name are in the group :idnumber
+     * @param int $number
+     * @param string $name Name of the quiz.
+     * @param string $idnumber Id number of the group.
+     */
+    public function students_are_in_the_group($number, $name, $idnumber): void {
+        global $CFG, $DB;
+        require_once($CFG->dirroot . '/group/lib.php');
+        $quizid = $DB->get_field('quiz', 'id', ['name' => $name], MUST_EXIST);
+        $groupid = $DB->get_field('groups', 'id', ['idnumber' => $idnumber], MUST_EXIST);
+        $attempts = $DB->get_records('quiz_attempts', ['quiz' => $quizid], 'id', 'id, userid', 0, (int) $number);
+        foreach ($attempts as $attempt) {
+            groups_add_member($groupid, $attempt->userid);
+        }
+    }
+
+    /**
+     * Switches a quiz to separate groups.
+     *
+     * @Given the activity :name has separate groups for the psychometrics report
+     * @param string $name Name of the quiz.
+     */
+    public function quiz_has_separate_groups($name): void {
+        global $DB;
+        $quiz = $DB->get_record('quiz', ['name' => $name], 'id, course', MUST_EXIST);
+        $cm = get_coursemodule_from_instance('quiz', $quiz->id, $quiz->course, false, MUST_EXIST);
+        set_coursemodule_groupmode($cm->id, SEPARATEGROUPS);
+        rebuild_course_cache($quiz->course, true);
+    }
 }

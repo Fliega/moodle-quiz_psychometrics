@@ -26,7 +26,11 @@ import {call} from 'core/ajax';
 import Modal from 'core/modal';
 import Notification from 'core/notification';
 import Pending from 'core/pending';
+import {getString} from 'core/str';
 import {render} from 'quiz_psychometrics/charts';
+
+/** Milliseconds until a request without an answer counts as failed. */
+const TIMEOUT = 30000;
 
 /**
  * Loads a question and shows it.
@@ -39,7 +43,7 @@ const open = async(runid, button) => {
     button.disabled = true;
     try {
         const args = {runid, itemid: Number(button.dataset.id)};
-        const answer = await call([{methodname: 'quiz_psychometrics_get_item', args}])[0];
+        const answer = await call([{methodname: 'quiz_psychometrics_get_item', args}], true, true, false, TIMEOUT)[0];
         const title = document.createElement('span');
         title.textContent = answer.title;
         const modal = await Modal.create({
@@ -54,7 +58,11 @@ const open = async(runid, button) => {
         // A chart needs the final width of its place, so it waits until the dialogue is visible.
         requestAnimationFrame(() => render(modal.getRoot()[0]));
     } catch (error) {
-        Notification.exception(error);
+        if (error.errorcode) {
+            Notification.exception(error);
+        } else {
+            Notification.alert(await getString('error', 'core'), await getString('loadfailed', 'quiz_psychometrics'));
+        }
     } finally {
         button.disabled = false;
         pending.resolve();

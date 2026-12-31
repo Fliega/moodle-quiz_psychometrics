@@ -3,6 +3,17 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2027-01-01
+
+### Fixed
+
+- The page that waits for a calculation in the background never noticed that the results were ready. It now shows them by itself.
+- A pass mark with a decimal was compared with whole percentages: with 66.6, a student with 66.67 counted as failed. Stored results are
+  calculated again when the report is opened.
+- The text of an option and the name of a question ended at the "<" of "p<0.05".
+- A quiz whose questions have no marks was said to have too few attempts.
+- When the server cannot be reached, the simulator and the details of a question say so in plain words and can be used again.
+
 ## [1.0.1] - 2026-12-31
 
 ### Fixed

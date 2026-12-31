@@ -25,6 +25,9 @@
 import {call} from 'core/ajax';
 import {getString} from 'core/str';
 
+/** Milliseconds until a question without an answer counts as failed. */
+const TIMEOUT = 20000;
+
 /** Milliseconds between two questions to the server, growing up to the last value. */
 const PAUSES = [4000, 6000, 10000, 15000, 30000];
 
@@ -58,7 +61,10 @@ export const init = (runid) => {
         // Nobody looks at a tab in the background, so it does not ask.
         if (!document.hidden) {
             try {
-                ready = (await call([{methodname: 'quiz_psychometrics_get_status', args: {runid}}], true, false)[0]).ready;
+                // With the login of the person, but without keeping it alive: after its end the request is refused, and nobody is
+                // sent to the sign-in page while reading.
+                const request = {methodname: 'quiz_psychometrics_get_status', args: {runid}};
+                ready = (await call([request], true, true, true, TIMEOUT)[0]).ready;
             } catch (error) {
                 // The next round may work again. After an ended session the page stays readable.
                 ready = false;

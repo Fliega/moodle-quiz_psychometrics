@@ -35,7 +35,7 @@ final class cutscore_tab extends tab {
         $angoff = cutscore::angoff((int) $page->quiz->id, array_filter($page->items, fn($row) => $row->entryid));
         $cut = unformat_float(optional_param('cut', '', PARAM_RAW_TRIMMED), true);
         $cut = is_float($cut) ? $cut : round($angoff['cut'] ?? 50.0, 1);
-        $cut = max(0, min(100, $cut));
+        $cut = round(max(0, min(100, $cut)), 1);
         $effect = cutscore::evaluate($page->result, $cut);
         $own = $DB->get_records_menu(
             'quiz_psychometrics_ratings',

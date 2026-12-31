@@ -234,9 +234,11 @@ final class page implements \renderable, \templatable {
         if ($status === runner::STATUS_FAILED) {
             $add('statusfailed', 'danger');
         } else if ($this->result && !$this->items) {
-            $add('statustoofew', 'info', [
-                'needed' => \quiz_psychometrics\local\ctt_calculator::MIN_STUDENTS,
-                'found' => $this->result['summary']['n'] ?? 0,
+            $needed = \quiz_psychometrics\local\ctt_calculator::MIN_STUDENTS;
+            $nomarks = !$this->run->itemcount && ($this->result['notes']['attempts'] ?? 0) >= $needed;
+            $add($nomarks ? 'statusnomarks' : 'statustoofew', 'info', [
+                'needed' => $needed,
+                'found' => $this->run->itemcount ? $this->result['summary']['n'] : ($this->result['notes']['attempts'] ?? 0),
             ]);
         }
         $notes = $this->result['notes'] ?? [];

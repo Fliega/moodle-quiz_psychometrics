@@ -70,7 +70,24 @@ final class format {
     public static function name(item $item, \context $context): string {
         return $item->name === ''
             ? get_string('deletedquestion', 'quiz_psychometrics')
-            : format_string($item->name, true, ['context' => $context, 'escape' => false]);
+            : self::text($item->name, $context);
+    }
+
+    /**
+     * A name as plain text, without markup.
+     *
+     * format_string() takes the sign in "p<0.05" for the start of a tag and drops the rest, so it does not get to see it.
+     *
+     * @param string $name
+     * @param \context|null $context
+     * @return string
+     */
+    public static function text(string $name, ?\context $context = null): string {
+        // A character for private use, which no name has.
+        $sign = "\u{E000}";
+        $name = preg_replace('~<(?![a-z/!?])~i', $sign, $name) ?? $name;
+        $options = ['escape' => false] + ($context ? ['context' => $context] : []);
+        return str_replace($sign, '<', format_string($name, true, $options));
     }
 
     /**
