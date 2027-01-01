@@ -3,6 +3,15 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.4] - 2027-01-01
+
+### Fixed
+
+- The certificate of the statistics worker was not checked, so somebody between the servers could have read the access token or changed
+  the results. A certificate that the server does not trust is refused now, and the figures are calculated without the worker. Sites
+  with a certificate authority of their own have to make it known to PHP with `curl.cainfo`.
+- *Test the worker* gives the technical reason when the worker cannot be reached.
+
 ## [1.0.3] - 2027-01-01
 
 ### Fixed

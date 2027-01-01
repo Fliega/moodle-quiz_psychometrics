@@ -50,7 +50,7 @@ if (optional_param('start', false, PARAM_BOOL)) {
             $message = [get_string('workertestok', 'quiz_psychometrics', s((new worker_client())->test())), 'success'];
         } catch (worker_exception $e) {
             // The text can contain a part of what the other server sent.
-            $message = [s($e->getMessage()), 'error'];
+            $message = [s($e->with_reason()), 'error'];
         }
     }
 }

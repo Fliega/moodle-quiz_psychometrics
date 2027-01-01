@@ -140,6 +140,9 @@ final class worker_client {
             'CURLOPT_TIMEOUT' => max(10, (int) settings::get('workertimeout')),
             'CURLOPT_CONNECTTIMEOUT' => 10,
             'CURLOPT_FOLLOWLOCATION' => 0,
+            // Moodle does not check certificates by itself, and this request carries the access token.
+            'CURLOPT_SSL_VERIFYPEER' => 1,
+            'CURLOPT_SSL_VERIFYHOST' => 2,
             'CURLOPT_NOPROGRESS' => false,
             'CURLOPT_PROGRESSFUNCTION' => fn($handle, $expected, $loaded) => $loaded > self::MAX_RESPONSE ? 1 : 0,
         ]);
