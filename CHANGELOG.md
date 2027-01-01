@@ -3,6 +3,13 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2027-01-01
+
+### Fixed
+
+- In separate groups, a tutor could compare the own students by course group and so read the names and sizes of other groups these
+  students are in. This comparison now needs the right to see all groups.
+
 ## [1.0.2] - 2027-01-01
 
 ### Fixed
