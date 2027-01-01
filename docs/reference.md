@@ -25,7 +25,7 @@
 | PHP | 8.1 or later, as required by the Moodle release |
 | Databases | PostgreSQL, MariaDB and MySQL (tested) |
 | Worker (optional) | Python 3.10 or later with NumPy and SciPy, or Docker |
-| Release | 1.0.1 (stable) |
+| Release | 1.0.4 (stable) |
 
 ## Configuration
 

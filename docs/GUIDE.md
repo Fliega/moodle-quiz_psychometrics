@@ -126,6 +126,10 @@ $CFG->forced_plugin_settings['quiz_psychometrics'] = [
 Moodle blocks internal addresses and unusual ports by default. Addresses that are fixed in `config.php` are exempt; for others see
 *Security > HTTP security*.
 
+With HTTPS, the server has to trust the certificate of the worker, also when the address is fixed in `config.php`. Otherwise nothing is
+sent, and *Test the worker* says "SSL certificate problem". With a certificate authority of your own, set `curl.cainfo` in the `php.ini`
+of the web server and of the command line to a file that holds the usual authorities and your own.
+
 The worker gets marks, chosen options and a number for the group. It gets no names, no codes of students and no texts, and it stores
 nothing. If it does not answer, the plugin calculates everything else itself.
 

@@ -75,9 +75,9 @@ Moodle 5.1 `public/mod/quiz/report/psychometrics`). Cron has to run. Then open a
 
 <br>
 
-| What | How much (version 1.0.3; the rows marked * were measured with 1.0.1 or 1.0.0) |
+| What | How much (version 1.0.4; the rows marked * were measured with 1.0.1 or 1.0.0) |
 |---|---|
-| Unit tests | 72 tests with 2,160 checks, on Moodle 4.5 and 5.3, each on PostgreSQL 17 and MariaDB 11.4 |
+| Unit tests | 73 tests with 2,165 checks, on Moodle 4.5 and 5.3, each on PostgreSQL 17 and MariaDB 11.4 |
 | Tests of the worker * | 7 tests, on Python 3.10 and 3.13 |
 | Browser tests | 7 scenarios with 118 steps, in Chrome on Moodle 4.5 and 5.3, with accessibility checks |
 | JavaScript tests | 29 tests, also with a server that refuses, hangs or has ended the login |

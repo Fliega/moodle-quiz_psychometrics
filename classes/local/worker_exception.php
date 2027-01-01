@@ -34,4 +34,14 @@ final class worker_exception extends \moodle_exception {
     public function __construct(string $errorcode, string $detail = '') {
         parent::__construct($errorcode, 'quiz_psychometrics', '', null, $detail);
     }
+
+    /**
+     * Message with the technical reason, for the connection test of the administrator. Plain text, to be escaped.
+     *
+     * @return string
+     */
+    public function with_reason(): string {
+        $message = get_string($this->errorcode, 'quiz_psychometrics');
+        return (string) $this->debuginfo === '' ? $message : "{$message} ({$this->debuginfo})";
+    }
 }

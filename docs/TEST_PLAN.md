@@ -180,6 +180,9 @@ About 15 minutes, as Tara unless something else is said.
 - [ ] **TP-54 503, a page of HTML, wrong token.** *Test the worker* names each problem. Markup of the other side is not shown.
 - [ ] **TP-55 Address without HTTPS (auto).** Refused, unless it is fixed in `config.php`.
 - [ ] **TP-56 Wrong path to Python.** *Test the worker* reports an error, without a warning of PHP.
+- [ ] **TP-57 Unknown certificate (auto).** Put a web server with a self-signed certificate in front of the worker. *Test the worker* says
+  "SSL certificate problem", and the log of the worker has no request. After cron there are results without curves. Name the certificate
+  in `curl.cainfo` and restart PHP: the test shows the version.
 
 ### Rights and administration
 
